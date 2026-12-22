@@ -1,0 +1,11 @@
+{
+  "updatedAt": "2026-12-22T04:50:00Z",
+  "checkedAt": "2026-12-22T04:50:00Z",
+  "source": "Agmarknet mandi rates (Kasaragod / Kerala). Mandi rates are reported daily, not every 15 minutes; this file is checked for newer reports every 15 minutes.",
+  "crops": [
+    {"key": "arecanut", "name": "Arecanut", "price": 43000, "unit": "quintal", "market": "Neeleswaram, Kasaragod", "date": "2026-12-21", "source": "Agmarknet via Live Mandi Rates", "note": "Manjeswaram ₹32,600 (21 Dec) • Kasargod ₹40,200 (19 Dec) • Kanjangadu ₹40,000 (17 Dec)"},
+    {"key": "pepper", "name": "Black Pepper", "price": 73250, "unit": "quintal", "market": "Manjeswaram, Kasaragod", "date": "2026-12-21", "source": "Agmarknet via Live Mandi Rates", "note": "Kanjangadu ₹70,500 (17 Dec)"},
+    {"key": "coconut", "name": "Coconut", "price": 5500, "unit": "quintal", "market": "Neeleswaram, Kasaragod", "date": "2026-12-21", "source": "Agmarknet via Live Mandi Rates", "note": "₹55/kg"},
+    {"key": "cocoa", "name": "Cocoa", "price": 14600, "unit": "quintal", "market": "Kerala", "date": "2026-12-21", "source": "Agmarknet (Kerala)", "note": "₹146/kg"}
+  ]
+}
