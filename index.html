@@ -433,7 +433,9 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
 window.addEventListener("pagehide",function(){if(Date.now()>graceUntil)lockApp()});
 window.addEventListener("pageshow",function(e){if(e.persisted&&Date.now()>graceUntil)lockApp()});
 /* Drive sync */
-var driveToken=sessionStorage.getItem("farmDriveToken")||"",driveFileId=localStorage.getItem(KEY+".driveFileId")||"",driveTimer=null,driveBusy=false,driveTokenExp=parseInt(sessionStorage.getItem("farmDriveTokenExp")||"0",10)||0,driveSilentBusy=false;
+var driveToken=localStorage.getItem(KEY+".driveToken")||sessionStorage.getItem("farmDriveToken")||"",driveFileId=localStorage.getItem(KEY+".driveFileId")||"",driveTimer=null,driveBusy=false,driveTokenExp=parseInt(localStorage.getItem(KEY+".driveTokenExp")||sessionStorage.getItem("farmDriveTokenExp")||"0",10)||0,driveSilentBusy=false;
+/* Reuse stored token across close/open until expiry (~1h); migrate old session token */
+try{if(driveToken&&driveTokenExp>Date.now()){localStorage.setItem(KEY+".driveToken",driveToken);localStorage.setItem(KEY+".driveTokenExp",String(driveTokenExp));}else if(driveToken){driveToken="";driveTokenExp=0;localStorage.removeItem(KEY+".driveToken");localStorage.removeItem(KEY+".driveTokenExp");}sessionStorage.removeItem("farmDriveToken");sessionStorage.removeItem("farmDriveTokenExp");}catch(e){}
 function driveStatus(t){$("driveStatus").textContent=t}
 function driveHeaders(){return{Authorization:"Bearer "+driveToken}}
 function driveLocalUpdated(){return parseInt(localStorage.getItem(KEY+".updatedAt")||"0",10)||0}
@@ -444,10 +446,19 @@ function driveWasConnected(){var f=localStorage.getItem(KEY+".driveConnected");r
 function drivePersist(email){try{state.settings=state.settings||{};state.settings.driveConnected=true;if(email)state.settings.driveEmail=email;
  localStorage.setItem(KEY+".driveConnected","1");if(email)localStorage.setItem(KEY+".driveEmail",email);
  localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} driveBtnLabel();}
+/* iOS blocks silent GIS popups on load: if prompt:"none" fails, reconnect on first tap (user gesture) */
+var driveGestureArmed=false,driveGestureBusy=false,driveGestureFailed=false;
+function driveClearStoredToken(){try{localStorage.removeItem(KEY+".driveToken");localStorage.removeItem(KEY+".driveTokenExp");sessionStorage.removeItem("farmDriveToken");sessionStorage.removeItem("farmDriveTokenExp");}catch(e){}}
+function driveDisarmGesture(){driveGestureArmed=false;document.removeEventListener("click",driveGestureHandler,true);}
+function driveArmGesture(){if(!driveWasConnected()||driveTokenFresh()||driveGestureArmed||driveGestureFailed||driveGestureBusy)return;driveGestureArmed=true;document.addEventListener("click",driveGestureHandler,true);}
+function driveGestureHandler(e){var t=e&&e.target;if(t&&t.closest&&t.closest("#driveConnectBtn,#driveDisconnectBtn,#driveSyncBtn"))return;if(driveTokenFresh()){driveDisarmGesture();return;}if(driveSilentBusy||driveGestureBusy||!window.google||!google.accounts)return;/* keep armed for next tap */driveDisarmGesture();driveReconnectNow();}
+function driveReconnectNow(){if(driveGestureBusy||driveTokenFresh())return;if(!window.google||!google.accounts){driveArmGesture();driveStatus("Auto reconnect on first tap — Google Drive backup will resume automatically. Your data is safe on this device.");return;}driveGestureBusy=true;driveDisarmGesture();try{if(window.__pinFlowGrace)window.__pinFlowGrace();else if(typeof grace==="function")grace();}catch(e){}driveStatus("Reconnecting to Google Drive"+(driveEmail()?" ("+driveEmail()+")":"")+"…");/* Called synchronously from the tap so iOS allows the GIS popup; prompt:"" + hint = no picker/consent if session valid */driveRequestToken(false).then(function(ok){driveGestureBusy=false;if(ok){driveGestureFailed=false;driveBtnLabel();driveConnectFlow();}else{driveGestureFailed=true;driveBtnLabel();driveStatus("Google sign-in was cancelled — tap Reconnect Google Drive in Settings to try again. Your data is safe on this device.");}});}
+window.addEventListener("pageshow",function(e){if(e.persisted&&driveWasConnected()&&!driveTokenFresh()){driveGestureFailed=false;driveArmGesture();driveSilentReconnect();}});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&driveWasConnected()&&!driveTokenFresh()&&!driveSilentBusy&&!driveGestureBusy){driveArmGesture();driveSilentReconnect();}});
 function driveBtnLabel(){var b=document.getElementById("driveConnectBtn");if(!b)return;
- b.textContent=driveToken?"Connected to Google Drive ✓":(driveWasConnected()?"Reconnect Google Drive":"Connect Google Drive");}
+ b.textContent=driveTokenFresh()?"Connected to Google Drive ✓":(driveWasConnected()?(driveGestureFailed?"Reconnect Google Drive":"Google Drive connected ✓"):"Connect Google Drive");}
 function driveSetToken(resp){driveToken=resp.access_token;driveTokenExp=Date.now()+((resp.expires_in||3600)*1000);
- sessionStorage.setItem("farmDriveToken",driveToken);sessionStorage.setItem("farmDriveTokenExp",String(driveTokenExp));drivePersist(driveEmail());
+ try{localStorage.setItem(KEY+".driveToken",driveToken);localStorage.setItem(KEY+".driveTokenExp",String(driveTokenExp));sessionStorage.removeItem("farmDriveToken");sessionStorage.removeItem("farmDriveTokenExp");}catch(e){}driveGestureFailed=false;driveDisarmGesture();drivePersist(driveEmail());
  fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:driveHeaders()}).then(function(r){return r.ok?r.json():null})
  .then(function(j){if(j&&j.email)drivePersist(j.email)}).catch(function(){});}
 function driveTokenFresh(){return !!driveToken&&driveTokenExp>Date.now()+60000}
@@ -466,12 +477,12 @@ async function driveEnsureToken(){if(driveTokenFresh())return true;
  if(!driveWasConnected())return false;
  if(driveSilentBusy)return false;driveSilentBusy=true;
  var ok=false;try{ok=await driveRequestToken(true)}catch(e){}
- driveSilentBusy=false;driveBtnLabel();return ok&&!!driveToken;}
+ driveSilentBusy=false;if(!(ok&&driveTokenFresh()))driveArmGesture();driveBtnLabel();return ok&&!!driveToken;}
 async function driveSilentReconnect(){if(!driveWasConnected()){driveBtnLabel();return}
  driveStatus("Reconnecting to Google Drive"+(driveEmail()?" ("+driveEmail()+")":"")+"…");
  for(var i=0;i<40&&(!window.google||!google.accounts);i++)await new Promise(function(r){setTimeout(r,250)});
  if(await driveEnsureToken()){driveConnectFlow()}
- else{driveStatus("Tap Reconnect Google Drive to resume automatic backup — your data is safe on this device.");driveBtnLabel();}}
+ else{driveArmGesture();driveStatus(driveGestureFailed?"Google sign-in was cancelled — tap Reconnect Google Drive in Settings to try again. Your data is safe on this device.":"Auto reconnect on first tap — Google Drive backup will resume automatically. Your data is safe on this device.");driveBtnLabel();}}
 async function driveFind(){var q=encodeURIComponent("name='"+DRIVE_FILE+"' and trashed=false");
  var r=await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q="+q+"&fields=files(id,modifiedTime)",{headers:driveHeaders()});
  if(!r.ok)throw new Error("Drive list failed ("+r.status+")");var j=await r.json();return(j.files&&j.files[0])||null;}
@@ -482,7 +493,7 @@ async function driveUploadOnce(payload,useId){var meta=useId?{name:DRIVE_FILE}:{
  form.append("file",new Blob([payload],{type:"application/json"}));
  var url=useId?("https://www.googleapis.com/upload/drive/v3/files/"+useId+"?uploadType=multipart"):"https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart";
  return fetch(url,{method:useId?"PATCH":"POST",headers:driveHeaders(),body:form});}
-async function driveUpload(){if(driveBusy)return;if(!driveTokenFresh()&&!(await driveEnsureToken())){driveStatus("Tap Reconnect Google Drive to resume automatic backup — data safe on this device.");driveBtnLabel();return}driveBusy=true;driveStatus("Syncing to Google Drive…");
+async function driveUpload(){if(driveBusy)return;if(!driveTokenFresh()&&!(await driveEnsureToken())){driveArmGesture();driveStatus(driveGestureFailed?"Google sign-in was cancelled — tap Reconnect Google Drive in Settings to try again. Data safe on this device.":"Auto reconnect on first tap — Google Drive backup will resume automatically. Data safe on this device.");driveBtnLabel();return}driveBusy=true;driveStatus("Syncing to Google Drive…");
  try{var payload=JSON.stringify({updatedAt:driveLocalUpdated()||Date.now(),state:state});
   var r=await driveUploadOnce(payload,driveFileId);
   if(!r.ok&&(r.status===403||r.status===404)&&driveFileId){driveFileId="";localStorage.removeItem(KEY+".driveFileId");
@@ -510,9 +521,9 @@ async function driveConnectFlow(){driveStatus("Connected — checking Google Dri
  }catch(e){driveStatus("Could not check Drive — "+e.message)}}
 function driveConnect(){grace();
  if(!window.google||!google.accounts)return toast("Google sign-in still loading — try again in a moment");
- driveRequestToken(false).then(function(ok){if(ok){driveConnectFlow()}else driveStatus("Google sign-in was cancelled. Tap Reconnect to try again.")});}function driveSyncNow(){if(driveTokenFresh())driveUpload();else if(driveWasConnected())driveSilentReconnect();else driveConnect()}
-function driveDisconnect(){driveToken="";driveTokenExp=0;sessionStorage.removeItem("farmDriveToken");sessionStorage.removeItem("farmDriveTokenExp");localStorage.setItem(KEY+".driveConnected","0");localStorage.removeItem(KEY+".driveEmail");try{state.settings.driveConnected=false;state.settings.driveEmail="";localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}driveStatus("Disconnected. Drive copy stays in your Google account.");driveBtnLabel();toast("Drive disconnected")}
+ driveDisarmGesture();driveRequestToken(false).then(function(ok){if(ok){driveGestureFailed=false;driveConnectFlow()}else{driveGestureFailed=driveWasConnected();driveBtnLabel();driveStatus(driveWasConnected()?"Google sign-in was cancelled — tap Reconnect Google Drive to try again.":"Google sign-in was cancelled — tap Connect Google Drive to try again.");}});}function driveSyncNow(){if(driveTokenFresh())driveUpload();else if(driveWasConnected())driveReconnectNow();else driveConnect()}
+function driveDisconnect(){driveToken="";driveTokenExp=0;driveGestureBusy=false;driveGestureFailed=false;driveDisarmGesture();driveClearStoredToken();localStorage.setItem(KEY+".driveConnected","0");localStorage.removeItem(KEY+".driveEmail");try{state.settings.driveConnected=false;state.settings.driveEmail="";localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}driveStatus("Disconnected. Drive copy stays in your Google account.");driveBtnLabel();toast("Drive disconnected")}
 /* init */
 buildPad();render();checkRates();lockApp();if(!state.settings.pinHash)showSplash();
-driveBtnLabel();if(driveWasConnected())driveSilentReconnect();else if(driveToken)driveStatus("Connected to Google Drive — changes sync automatically.");
+driveBtnLabel();if(driveWasConnected()){driveArmGesture();driveSilentReconnect();}else if(driveToken)driveStatus("Connected to Google Drive — changes sync automatically.");
 </script></body></html>
