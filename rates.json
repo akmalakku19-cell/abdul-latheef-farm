@@ -1,35 +1,35 @@
 {
-  "checkedAt": "2026-12-24T04:04:00Z",
+  "checkedAt": "2026-12-24T14:29:48Z",
   "crops": [
     {
-      "date": "2026-12-22",
       "key": "arecanut",
-      "market": "Neeleswaram, Kasaragod",
       "name": "Arecanut",
-      "note": "",
-      "price": 43000,
-      "source": "Agmarknet via farmer.in",
-      "unit": "quintal"
-    },
-    {
-      "date": "2026-12-23",
-      "key": "pepper",
-      "market": "Kannur, Kerala",
-      "name": "Black Pepper",
-      "note": "",
-      "price": 70000,
-      "source": "Agmarknet via farmer.in",
-      "unit": "quintal"
-    },
-    {
-      "date": "2026-12-22",
-      "key": "coconut",
+      "price": 43500,
+      "unit": "quintal",
       "market": "Neeleswaram, Kasaragod",
+      "date": "2026-12-24",
+      "source": "Agmarknet via farmer.in",
+      "note": ""
+    },
+    {
+      "key": "pepper",
+      "name": "Black Pepper",
+      "price": 73250,
+      "unit": "quintal",
+      "market": "Manjeswaram, Kasaragod",
+      "date": "2026-12-24",
+      "source": "Agmarknet via farmer.in",
+      "note": ""
+    },
+    {
+      "key": "coconut",
       "name": "Coconut",
-      "note": "₹54/kg",
-      "price": 5400,
-      "source": "Agmarknet",
-      "unit": "quintal"
+      "price": 5200,
+      "unit": "quintal",
+      "market": "Neeleswaram, Kasaragod",
+      "date": "2026-12-24",
+      "source": "Agmarknet via farmer.in",
+      "note": "₹52/kg"
     },
     {
       "date": "2026-12-23",
@@ -43,5 +43,5 @@
     }
   ],
   "source": "Agmarknet mandi rates (Kasaragod first; Kerala fallback for pepper/cocoa). Checked 4x daily; mandi reports are daily and markets do not report every day, so each crop shows its own report date.",
-  "updatedAt": "2026-12-24T03:50:00Z"
+  "updatedAt": "2026-12-24T14:29:48Z"
 }
