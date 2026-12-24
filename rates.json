@@ -1,47 +1,47 @@
 {
-  "updatedAt": "2026-12-22T14:43:44Z",
-  "checkedAt": "2026-12-22T14:43:44Z",
-  "source": "Agmarknet mandi rates (Kasaragod / Kerala). Mandi rates are reported daily, not every 15 minutes; this file is checked for newer reports every 15 minutes.",
+  "checkedAt": "2026-12-24T03:50:00Z",
   "crops": [
     {
+      "date": "2026-12-22",
       "key": "arecanut",
-      "name": "Arecanut",
-      "price": 43000,
-      "unit": "quintal",
       "market": "Neeleswaram, Kasaragod",
-      "date": "2026-12-22",
+      "name": "Arecanut",
+      "note": "",
+      "price": 43000,
       "source": "Agmarknet via farmer.in",
-      "note": ""
+      "unit": "quintal"
     },
     {
+      "date": "2026-12-23",
       "key": "pepper",
+      "market": "Kannur, Kerala",
       "name": "Black Pepper",
-      "price": 73250,
-      "unit": "quintal",
-      "market": "Manjeswaram, Kasaragod",
-      "date": "2026-12-21",
-      "source": "Agmarknet via Live Mandi Rates",
-      "note": "Kanjangadu ₹70,500 (17 Dec)"
-    },
-    {
-      "key": "coconut",
-      "name": "Coconut",
-      "price": 4600,
-      "unit": "quintal",
-      "market": "Kanjangadu, Kasaragod",
-      "date": "2026-12-22",
+      "note": "",
+      "price": 70000,
       "source": "Agmarknet via farmer.in",
-      "note": "₹46/kg"
+      "unit": "quintal"
     },
     {
+      "date": "2026-12-22",
+      "key": "coconut",
+      "market": "Neeleswaram, Kasaragod",
+      "name": "Coconut",
+      "note": "₹54/kg",
+      "price": 5400,
+      "source": "Agmarknet",
+      "unit": "quintal"
+    },
+    {
+      "date": "2026-12-23",
       "key": "cocoa",
+      "market": "Pulpally, Kerala",
       "name": "Cocoa",
-      "price": 14600,
-      "unit": "quintal",
-      "market": "Kerala",
-      "date": "2026-12-21",
-      "source": "Agmarknet (Kerala)",
-      "note": "₹146/kg"
+      "note": "₹149/kg",
+      "price": 14900,
+      "source": "Agmarknet via farmer.in",
+      "unit": "quintal"
     }
-  ]
+  ],
+  "source": "Agmarknet mandi rates (Kasaragod first; Kerala fallback for pepper/cocoa). Checked 4x daily; mandi reports are daily and markets do not report every day, so each crop shows its own report date.",
+  "updatedAt": "2026-12-24T03:50:00Z"
 }
