@@ -2,9 +2,11 @@ name: Update mandi rates
 
 on:
   schedule:
-    # Every 15 minutes (UTC). GitHub may delay scheduled runs a few
-    # minutes under load; mandi reports themselves are daily.
-    - cron: '0 7 * * *'  # 12:30 PM IST daily
+    # 4 checks daily IST (07:30, 12:30, 16:30, 20:30) = UTC below.
+    # Mandi reports publish at varying times; a single 12:30 check
+    # missed same-day reports published later. GitHub may delay
+    # scheduled runs a few minutes under load.
+    - cron: '0 2,7,11,15 * * *'
   workflow_dispatch:
 
 permissions:
