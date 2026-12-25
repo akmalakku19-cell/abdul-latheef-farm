@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T08:16:52Z",
+  "checkedAt": "2026-12-25T17:26:20Z",
   "crops": [
     {
       "key": "arecanut",
@@ -14,10 +14,10 @@
     {
       "key": "pepper",
       "name": "Black Pepper",
-      "price": 73250,
+      "price": 70000,
       "unit": "quintal",
-      "market": "Manjeswaram, Kasaragod",
-      "date": "2026-12-24",
+      "market": "Kannur, Kerala",
+      "date": "2026-12-25",
       "source": "Agmarknet via farmer.in",
       "note": ""
     },
@@ -43,5 +43,5 @@
     }
   ],
   "source": "Agmarknet mandi rates (Kasaragod first; Kerala fallback for pepper/cocoa). Checked 4x daily; mandi reports are daily and markets do not report every day, so each crop shows its own report date.",
-  "updatedAt": "2026-12-24T14:29:48Z"
+  "updatedAt": "2026-12-25T17:26:20Z"
 }
