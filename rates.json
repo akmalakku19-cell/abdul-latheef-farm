@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T08:57:50Z",
+  "checkedAt": "2026-12-28T21:14:48Z",
   "crops": [
     {
       "key": "arecanut",
@@ -7,7 +7,7 @@
       "price": 43000,
       "unit": "quintal",
       "market": "Neeleswaram, Kasaragod",
-      "date": "2026-12-26",
+      "date": "2026-12-28",
       "source": "Agmarknet via farmer.in",
       "note": ""
     },
@@ -17,7 +17,7 @@
       "price": 70000,
       "unit": "quintal",
       "market": "Kannur, Kerala",
-      "date": "2026-12-26",
+      "date": "2026-12-28",
       "source": "Agmarknet via farmer.in",
       "note": ""
     },
@@ -43,5 +43,5 @@
     }
   ],
   "source": "Agmarknet mandi rates (Kasaragod first; Kerala fallback for pepper/cocoa). Checked 4x daily; mandi reports are daily and markets do not report every day, so each crop shows its own report date.",
-  "updatedAt": "2026-12-26T16:42:05Z"
+  "updatedAt": "2026-12-28T21:14:48Z"
 }
