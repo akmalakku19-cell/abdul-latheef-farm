@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:12 CLEAN TOP DARK GLASS -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:13 ENTRY CLEAN GLASS -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;overflow-x:clip}
-:root{--bg:#0f172a;--card:#0f172a8c;--line:#ffffff2e;--text:#f1f5f9;--muted:#b8c7da;--accent:#0284c7;--accent2:#7dd3fc;--sky:#38bdf8;--slate:#e2e8f0;--gold:#fbbf24;--red:#f87171;--green:#4ade80;--amberBg:#451a03b8;--amberLine:#f59e0b66}
+:root{--bg:#0f172a;--card:#0f172a8c;--line:#ffffff2e;--text:#f1f5f9;--muted:#b8c7da;--accent:#0284c7;--accent2:#7dd3fc;--sky:#38bdf8;--slate:#e2e8f0;--gold:#fbbf24;--red:#f87171;--green:#4ade80;--amberBg:#451a0366;--amberLine:#f59e0b66}
 body{background:linear-gradient(180deg,#0f172a59,#0f172aa6),url(farm-mist.jpg) center/cover fixed #0f172a;color:var(--text);font-family:Barlow,system-ui,sans-serif;font-size:13.5px;padding-bottom:104px}
 button{font-family:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px}
@@ -49,7 +49,7 @@ svg.icn{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;st
 .curtain button.opt{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;color:#e2e8f0;padding:10px 11px;border-radius:9px;font-weight:700;font-size:13.5px;text-align:left;min-height:40px}
 .curtain button.opt.on{background:#38bdf833;color:#fff}
 .curtain .chk{color:var(--sky);font-weight:900}
-.curtain .row input{background:#0f172acc}
+.curtain .row input{background:#0f172a66}
 #periodLabel{color:#cbd5e1;margin:9px 0;font-size:12.5px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -64,7 +64,7 @@ svg.icn{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;st
 .btn2{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#ffffff1a;color:var(--accent2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-weight:800;font-size:13.5px;min-height:42px}
 .row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
 label{display:block;font-weight:700;font-size:12.5px;margin:13px 0 5px;color:var(--slate)}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-size:15px;font-family:inherit;background:#0f172acc;color-scheme:dark;color:var(--text);min-height:44px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-size:15px;font-family:inherit;background:#0f172a66;color-scheme:dark;color:var(--text);min-height:44px}
 a{color:var(--accent2)}
 .entrySwipe{position:relative;overflow:hidden;border-radius:13px;margin:7px 0;background:#7f1d1dcc}
 .entryActions{position:absolute;inset:0 0 0 auto;display:flex;gap:6px;align-items:center;padding-right:8px}
@@ -101,18 +101,18 @@ nav button.on{color:#fff;background:#38bdf840}
 .popWrap.on .popPill:nth-child(2){animation-delay:.07s}
 @keyframes popIn{to{opacity:1;transform:translateY(0) scale(1)}}
 .popInc{background:linear-gradient(135deg,#22c55e,#15803d)}.popExp{background:linear-gradient(135deg,#f59e0b,#dc2626)}
-.sheetWrap{position:fixed;inset:0;background:#0f172a66;z-index:80;display:none;align-items:flex-end;justify-content:center}
+.sheetWrap{position:fixed;inset:0;background:#0f172a38;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:80;display:none;align-items:flex-end;justify-content:center}
 .sheetWrap.on{display:flex}
-.sheet{background:#0f172af2;backdrop-filter:blur(20px);width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
-.sheetHead{position:sticky;top:0;background:#0f172a;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 0 10px;z-index:2;border-bottom:1px solid var(--line)}
+.sheet{background:linear-gradient(180deg,#0f172a99,#0f172ab8);backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);border:1px solid #ffffff38;border-bottom:0;box-shadow:0 -12px 40px #00000059;width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom))}
+.sheetHead{position:sticky;top:0;background:#0f172a80;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin:0 -16px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px 10px;z-index:2;border-bottom:1px solid var(--line)}
 .sheetHead h2{margin:0;font-size:17px}
 .xBtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#ffffff1a;color:var(--slate);display:grid;place-items:center;flex:0 0 auto}
 .xBtn svg{width:16px;height:16px}
-.sheetFoot{position:sticky;bottom:0;background:#0f172a;padding:12px 0 2px;margin-top:16px;border-top:1px solid var(--line)}
+.sheetFoot{position:sticky;bottom:0;background:#0f172a80;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:12px 16px calc(2px + env(safe-area-inset-bottom));margin:16px -16px calc(-16px - env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .toggle{display:grid;grid-template-columns:1fr 1fr;background:#ffffff1a;border-radius:12px;padding:4px;margin-top:12px}
 .toggle button{border:0;background:none;color:var(--muted);padding:10px;border-radius:9px;font-weight:800;min-height:40px}
 .toggle button.onI{background:var(--green);color:#fff}.toggle button.onE{background:var(--red);color:#fff}
-.pickBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0f172acc;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:15px;font-weight:600;min-height:46px;color:var(--text)}
+.pickBtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0f172a66;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:15px;font-weight:600;min-height:46px;color:var(--text)}
 .pickBtn svg{width:16px;height:16px;color:var(--muted)}
 .pickRow{display:flex;align-items:center;gap:11px;width:100%;background:none;border:0;border-bottom:1px solid #ffffff1f;padding:11px 4px;font-size:14.5px;font-weight:600;text-align:left;min-height:48px;color:var(--text)}
 .pickRow .chk{margin-left:auto;color:var(--accent);font-weight:900}
@@ -194,6 +194,11 @@ body.dashEdit .secHead{display:flex}
 .dashSec.secHidden{opacity:.45}
 body:not(.dashEdit) .dashSec.secHidden{display:none}
 .dashSec.dragging{opacity:.6;outline:2px dashed var(--accent);border-radius:16px}
+.sheet label{margin:14px 0 6px}.sheet .row{align-items:start}.sheet input,.sheet select,.sheet textarea,.sheet .pickBtn,.sheet .toggle,.sheet .subPills,.sheet .unitPills{width:100%}
+.sheet input[type=date]{text-align:left}.incomeOnly{display:none}.sheet.income .incomeOnly{display:block}
+.splitBar{margin-top:9px}.splitTrack{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#ffffff26}.splitTrack i{display:block;height:100%}.splitTrack .sc{background:var(--green)}.splitTrack .sb{background:var(--sky)}
+.splitLab{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11.5px;font-weight:700;margin-top:5px}
+.qtyNote{color:var(--accent2);font-weight:700;margin:7px 0 0}.subPer{line-height:1.45}
 </style></head><body>
 <div class="wrap">
 <header class="topBar"><div class="greet"><b id="greetText">Good morning, Abdul</b><span id="greetDate"></span></div><div class="topBtns"><button class="glassBtn" type="button" aria-label="Harvest Reminder" title="Harvest Reminder" onclick="showPage('harvest')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="harvBadge" id="harvBadge"></span></button><button class="glassBtn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false" title="Settings" onclick="toggleSettings()"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div></header>
@@ -239,7 +244,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:9px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v12 Clean Glass</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v13 Entry Clean</p></div>
 </section>
 </div>
 
@@ -255,21 +260,21 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 <button class="popPill popExp" onclick="popAdd('expense')"><svg class="icn" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg>Expense</button>
 </div></div>
 
-<div class="sheetWrap" id="harvWrap"><div class="sheet"><div class="sheetHead"><h2 id="harvTitle">Add reminder</h2><button class="xBtn" aria-label="Close" onclick="closeHarvest()"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><label>Crop preset</label><div class="subPills" id="cropPresets"><button type="button" class="subPill" onclick="pickCrop('Arecanut (Adka)',45)">Arecanut (Adka)</button><button type="button" class="subPill" onclick="pickCrop('Coconut (Thenga)',35)">Coconut (Thenga)</button><button type="button" class="subPill" onclick="pickCrop('Pepper (Kurumulak)',90)">Pepper (Kurumulak)</button></div><label>Crop</label><input id="hCrop" placeholder="Arecanut (Adka) / Coconut / Pepper"><label>Last picked date</label><input type="date" id="hLast"><label>Cycle days (next picking)</label><input type="number" id="hCycle" inputmode="numeric" placeholder="45"><label>Remind days before</label><input type="number" id="hRemind" inputmode="numeric" value="10"><div class="row" style="margin-top:16px"><button class="btn2" onclick="closeHarvest()">Cancel</button><button class="btn" id="harvDelete" style="background:#b3261e;display:none" onclick="deleteHarvest()">Delete</button><button class="btn" onclick="saveHarvest()">Save</button></div></div></div><div class="sheetWrap" id="entryWrap"><div class="sheet"><div class="sheetHead"><h2 id="entryTitle">Add entry</h2><button class="xBtn" aria-label="Close" onclick="closeEntry()"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sheetWrap" id="harvWrap"><div class="sheet"><div class="sheetHead"><h2 id="harvTitle">Add reminder</h2><button class="xBtn" aria-label="Close" onclick="closeHarvest()"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><label>Crop preset</label><div class="subPills" id="cropPresets"><button type="button" class="subPill" onclick="pickCrop('Arecanut (Adka)',45)">Arecanut (Adka)</button><button type="button" class="subPill" onclick="pickCrop('Coconut (Thenga)',35)">Coconut (Thenga)</button><button type="button" class="subPill" onclick="pickCrop('Pepper (Kurumulak)',90)">Pepper (Kurumulak)</button></div><label>Crop</label><input id="hCrop" placeholder="Arecanut (Adka) / Coconut / Pepper"><label>Last picked date</label><input type="date" id="hLast"><label>Cycle days (next picking)</label><input type="number" id="hCycle" inputmode="numeric" placeholder="45"><label>Remind days before</label><input type="number" id="hRemind" inputmode="numeric" value="10"><div class="row" style="margin-top:16px"><button class="btn2" onclick="closeHarvest()">Cancel</button><button class="btn" id="harvDelete" style="background:#b3261e;display:none" onclick="deleteHarvest()">Delete</button><button class="btn" onclick="saveHarvest()">Save</button></div></div></div><div class="sheetWrap" id="entryWrap"><div class="sheet" id="entrySheet"><div class="sheetHead"><h2 id="entryTitle">Add entry</h2><button class="xBtn" aria-label="Close" onclick="closeEntry()"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="toggle"><button id="togInc" onclick="setType('income')">Income</button><button id="togExp" onclick="setType('expense')">Expense</button></div>
 <label>Date</label><input type="date" id="fDate">
 <label>Category</label><input type="hidden" id="fCat"><button type="button" class="pickBtn" id="catPickBtn" onclick="openCatPicker()"><span id="catPickLabel">Select category</span><svg class="icn" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button>
 <div id="newCatRow" style="display:none"><label>New category name</label><div class="row"><input id="newCat" placeholder="e.g. Advance salary"><button class="btn2" onclick="addCategory()">Add</button><button class="btn2" onclick="cancelCategory()">Cancel</button></div></div>
-<label>Subcategory — etha parichathu? <span style="font-weight:600">(optional)</span></label><div class="subPills" id="subPills"></div>
+<label>Subcategory <span style="font-weight:600">(optional)</span></label><div class="subPills" id="subPills"></div>
 <div id="newSubRow" style="display:none"><label>New subcategory name</label><div class="row"><input id="newSub" placeholder="e.g. Banana"><button class="btn2" onclick="addSubcat()">Add</button><button class="btn2" onclick="cancelSubcat()">Cancel</button></div></div>
-<div class="subDetail" id="subDetail" style="display:none"><label id="subDetailLabel">Ethra tree keri?</label><input id="fSubQty" type="number" inputmode="decimal" placeholder="0" oninput="subCalc()"><p class="subPer" id="subPer"></p></div>
-<p class="muted" style="margin:6px 0 0">Compulsary alla — venamenkil mathram select cheyyu</p>
-<label>Quantity × Rate (optional auto-calc)</label><div class="row"><input id="fQty" type="number" inputmode="decimal" placeholder="Qty" oninput="qtyCalc()"><input type="hidden" id="fUnit" value="kg"><input id="fRate" type="number" inputmode="decimal" placeholder="Rate ₹" oninput="qtyCalc()"></div>
-<div class="unitPills" id="unitPills"></div><p class="muted" id="qtyTotal"></p>
-<div class="row"><div><label>Cash ₹</label><input id="fCash" type="number" inputmode="decimal" placeholder="0" oninput="subCalc()"></div><div><label>Bank ₹</label><input id="fBank" type="number" inputmode="decimal" placeholder="0" oninput="subCalc()"></div></div>
-<label>Buyer / Shop</label><input id="fParty" placeholder="e.g. Kasaragod buyer">
+<div class="subDetail" id="subDetail" style="display:none"><label id="subDetailLabel">Number of trees</label><input id="fSubQty" type="number" inputmode="decimal" placeholder="0" oninput="subCalc()"><p class="subPer" id="subPer"></p></div>
+<p class="muted" style="margin:6px 0 0">Optional — select only if needed</p>
+<div class="incomeOnly" id="qtyBlock"><label>Quantity × Rate <span style="font-weight:600">(income only, optional)</span></label><div class="row"><input id="fQty" type="number" inputmode="decimal" placeholder="Qty" oninput="qtyCalc()"><input type="hidden" id="fUnit" value="kg"><input id="fRate" type="number" inputmode="decimal" placeholder="Rate ₹" oninput="qtyCalc()"></div>
+<div class="unitPills" id="unitPills"></div><p class="muted qtyNote" id="qtyTotal"></p></div>
+<div class="row"><div><label>Cash ₹</label><input id="fCash" type="number" inputmode="decimal" placeholder="0" oninput="subCalc()"></div><div><label>Bank ₹</label><input id="fBank" type="number" inputmode="decimal" placeholder="0" oninput="subCalc()"></div></div><div class="splitBar" id="splitBar" style="display:none"><div class="splitTrack"><i class="sc" id="splitCashBar"></i><i class="sb" id="splitBankBar"></i></div><div class="splitLab"><span id="splitCashLab"></span><span id="splitBankLab"></span></div></div>
+<div class="incomeOnly" id="partyBlock"><label>Buyer / Shop <span style="font-weight:600">(income only)</span></label><input id="fParty" placeholder="e.g. Kasaragod buyer"></div>
 <label>Notes</label><textarea id="fNotes" rows="2"></textarea>
-<div class="sheetFoot"><div class="row"><button class="btn2" onclick="closeEntry()">Cancel</button><button class="btn" onclick="saveEntry()">Save entry</button></div></div>
+<div class="sheetFoot"><button class="btn" onclick="saveEntry()">Save entry</button></div>
 <button class="btn2" id="deleteBtn" style="width:100%;margin-top:9px;color:var(--red);display:none" onclick="deleteEntry()">Delete entry</button>
 </div></div>
 
@@ -502,7 +507,7 @@ function pickCat(c){closeSheet("catWrap");if(c==="__add"){$("fCat").value="__add
 var UNITS=["kg","quintal","piece","bag","litre","day","other"];
 function renderUnits(){$("unitPills").innerHTML=UNITS.map(function(u){return '<button type="button" class="'+(u===$("fUnit").value?"on":"")+'" onclick="pickUnit(\''+u+'\')">'+u+'</button>'}).join("")}
 function pickUnit(u){$("fUnit").value=u;renderUnits();qtyCalc()}
-function setType(t){entryType=t;$("togInc").className=t==="income"?"onI":"";$("togExp").className=t==="expense"?"onE":"";fillCats();}
+function setType(t){entryType=t;$("togInc").className=t==="income"?"onI":"";$("togExp").className=t==="expense"?"onE":"";var sh=$("entrySheet");if(sh)sh.classList.toggle("income",t==="income");fillCats();subCalc();}
 function catChanged(){if($("fCat").value==="__add"){$("newCatRow").style.display="block";setTimeout(function(){$("newCat").focus()},50)}else{prevCat=$("fCat").value;$("newCatRow").style.display="none"}}
 function addCategory(){var name=$("newCat").value.trim().replace(/\s+/g," ");if(!name)return toast("Type category name");
  var ex=state.cats[entryType].find(function(c){return c.toLowerCase()===name.toLowerCase()});
@@ -516,7 +521,7 @@ function renderSubPills(){var all=SUB_BASE.concat((state.subcats||[]).filter(fun
  $("subPills").innerHTML=all.map(function(n){return '<button type="button" class="subPill'+(n===selSub?" on":"")+'" onclick="pickSub(\''+esc(n).replace(/'/g,"\\'")+'\')">'+esc(n)+'</button>'}).join("")+'<button type="button" class="subPill" onclick="showNewSub()">+ Add</button>';
  var unit=subUnitFor(selSub);
  $("subDetail").style.display=unit?"block":"none";
- if(unit)$("subDetailLabel").textContent=unit==="trees"?"Ethra tree keri?":"Ethra days eduthu?";
+ if(unit)$("subDetailLabel").textContent=unit==="trees"?"Number of trees":"Number of days";
  subCalc();}
 function pickSub(n){selSub=(selSub===n)?"":n;if(!selSub)$("fSubQty").value="";$("newSubRow").style.display="none";renderSubPills();}
 function showNewSub(){$("newSubRow").style.display="block";setTimeout(function(){$("newSub").focus()},50)}
@@ -525,13 +530,14 @@ function addSubcat(){var name=$("newSub").value.trim().replace(/\s+/g," ");if(!n
  if(!ex){state.subcats=state.subcats||[];state.subcats.push(name);save()}else name=ex;
  $("newSub").value="";$("newSubRow").style.display="none";selSub=name;renderSubPills();toast("Subcategory added ✓");}
 function cancelSubcat(){$("newSubRow").style.display="none"}
-function subCalc(){var el=$("subPer");if(!el)return;var unit=subUnitFor(selSub);var q=parseFloat($("fSubQty").value)||0;
- var amt=(parseFloat($("fCash").value)||0)+(parseFloat($("fBank").value)||0);
- if(unit&&q>0&&amt>0)el.textContent=fmt(Math.round(amt/q))+" / "+(unit==="trees"?"tree":"day");
- else if(unit)el.textContent=unit==="trees"?"Amount + trees vechal ₹/tree kanikkum":"Amount + days vechal ₹/day kanikkum";
+function subCalc(){var cash=parseFloat($("fCash").value)||0,bank=parseFloat($("fBank").value)||0,amt=cash+bank;
+ var sb=$("splitBar");if(sb){if(amt>0){sb.style.display="block";var cp=Math.round(cash/amt*100),bp=100-cp;$("splitCashBar").style.width=cp+"%";$("splitBankBar").style.width=bp+"%";$("splitCashLab").textContent="Cash "+cp+"% • "+fmt(cash);$("splitBankLab").textContent="Bank "+bp+"% • "+fmt(bank);}else sb.style.display="none";}
+ var el=$("subPer");if(!el)return;var unit=subUnitFor(selSub);var q=parseFloat($("fSubQty").value)||0;
+ if(unit&&q>0&&amt>0)el.textContent="Avg "+fmt(amt/q)+" / "+(unit==="trees"?"tree":"day")+"  •  "+fmt(amt)+" ÷ "+q+" "+unit;
+ else if(unit)el.textContent=unit==="trees"?"Enter amount + number of trees to see avg ₹ / tree":"Enter amount + number of days to see avg ₹ / day";
  else el.textContent="";}
-function qtyCalc(){var q=parseFloat($("fQty").value)||0,r=parseFloat($("fRate").value)||0;
- if(q>0&&r>0){var total=Math.round(q*r);$("qtyTotal").textContent=q+" "+$("fUnit").value+" × "+fmt(r)+" = "+fmt(total)+" (put in Cash — edit Cash/Bank split if needed)";
+function qtyCalc(){if(entryType!=="income"){$("qtyTotal").textContent="";subCalc();return}var q=parseFloat($("fQty").value)||0,r=parseFloat($("fRate").value)||0;
+ if(q>0&&r>0){var total=Math.round(q*r);$("qtyTotal").textContent=q+" "+$("fUnit").value+" × "+fmt(r)+" = "+fmt(total)+" total — edit Cash/Bank split if needed";
   if(!(parseFloat($("fCash").value)>0)&&!(parseFloat($("fBank").value)>0))$("fCash").value=total;
   else if(document.activeElement===$("fQty")||document.activeElement===$("fRate")){var bank=parseFloat($("fBank").value)||0;$("fCash").value=Math.max(0,total-bank);}
  }else $("qtyTotal").textContent="";subCalc();}
@@ -554,7 +560,7 @@ function saveEntry(){if($("fCat").value==="__add")return toast("Add category fir
  if(!$("fDate").value)return toast("Date select cheyyu");
  if($("fDate").value>todayStr()&&!confirm("Future date aanu. Save cheyyano?"))return;
  var e={id:editId||("e"+Date.now()),type:entryType,date:$("fDate").value||todayStr(),category:$("fCat").value,cash:cash,bank:bank,
-  qty:parseFloat($("fQty").value)||"",unit:$("fUnit").value,rate:parseFloat($("fRate").value)||"",party:$("fParty").value.trim(),notes:$("fNotes").value.trim(),
+  qty:entryType==="income"?(parseFloat($("fQty").value)||""):"",unit:entryType==="income"?$("fUnit").value:"",rate:entryType==="income"?(parseFloat($("fRate").value)||""):"",party:entryType==="income"?$("fParty").value.trim():"",notes:$("fNotes").value.trim(),
   subcat:selSub||"",subQty:subUnitFor(selSub)?(parseFloat($("fSubQty").value)||""):"",subUnit:subUnitFor(selSub)};
  if(editId){var i=state.entries.findIndex(function(x){return x.id===editId});state.entries[i]=e}else state.entries.push(e);
  save();closeEntry();render();toast("Entry saved ✓");checkBudgetExceed(e);}
