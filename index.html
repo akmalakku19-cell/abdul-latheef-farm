@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:21 COCONUT AVG KG -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:22 ARECANUT PEEL EST -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -317,7 +317,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:9px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v21 Coconut Avg Kg</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v22 Arecanut Peel Est</p></div>
 </section>
 </div>
 
@@ -927,9 +927,11 @@ function stockTot(crop,age){var t={bags:0,kg:0,count:0};
 function stockQty(crop,t){return crop==="coconut"?t.count:t.kg}
 function coconutAvgKg(count){return (+count||0)/2}
 function coconutAvgText(count){return "Avg "+fmtNum(coconutAvgKg(count))+" kg"}
+function arecanutPeelKg(kg){return Math.max(0,+kg||0)*0.75}
+function arecanutPeelText(kg){return "Est. peel ~"+fmtNum(arecanutPeelKg(kg))+" kg"}
 function stockValText(crop,t){if(crop==="arecanut"){var p=[];if(t.bags>0)p.push(fmtNum(t.bags)+" bags");if(t.kg>0)p.push(fmtNum(t.kg)+" kg");return p.join(" • ")||"0"}
  if(crop==="coconut")return fmtNum(t.count)+" nos • "+coconutAvgText(t.count);return fmtNum(t.kg)+" kg"}
-function stockAvgText(crop,t){if(crop==="coconut")return t.count>0?fmtNum(t.count)+" ÷ 2":"";return (t.bags>0&&t.kg>0)?("Avg "+fmtNum(Math.round(t.kg/t.bags*10)/10)+" kg / bag"):""}
+function stockAvgText(crop,t){if(crop==="coconut")return t.count>0?fmtNum(t.count)+" ÷ 2":"";if(crop!=="arecanut")return "";var p=[];if(t.kg>0)p.push(arecanutPeelText(t.kg));if(t.bags>0&&t.kg>0)p.push("Avg "+fmtNum(Math.round(t.kg/t.bags*10)/10)+" kg / bag");return p.join(" • ")}
 function pieBg(parts){var total=parts.reduce(function(a,p){return a+Math.max(0,p.v)},0);
  if(!(total>0))return "#ffffff26";var acc=0,segs=[];
  parts.forEach(function(p){if(!(p.v>0))return;var from=acc/total*360;acc+=p.v;var to=acc/total*360;
@@ -938,7 +940,7 @@ function pieBg(parts){var total=parts.reduce(function(a,p){return a+Math.max(0,p
 function donutHtml(parts,centre,sub){return '<div class="donut" style="background:'+pieBg(parts)+'"><div class="donutIn"><div><b>'+esc(centre)+'</b><span>'+esc(sub)+'</span></div></div></div>'}
 function ageBoxHtml(crop,age){var c=STOCK_CROPS[crop],t=stockTot(crop,age);
  var col=age==="new"?c.newCol:c.oldCol;
- var sub=crop==="arecanut"?(stockAvgText(crop,t)||"Avg kg / bag"):(crop==="coconut"?(stockAvgText(crop,t)||"Avg kg (count ÷ 2)"):"Number of kg");
+ var sub=crop==="arecanut"?(stockAvgText(crop,t)||"Est. peel ~75% of kg"):(crop==="coconut"?(stockAvgText(crop,t)||"Avg kg (count ÷ 2)"):"Number of kg");
  return '<div class="ageBox" style="border-left-color:'+col+'"><span class="agePill" style="background:'+col+'">'+(age==="new"?"New":"Old")+'</span><b>'+esc(stockValText(crop,t))+'</b><span>'+esc(sub)+'</span></div>'}
 function renderStocks(){applyStockAutoOld(true);var wrap=$("stockPages");if(!wrap)return;
  var crops=["arecanut","coconut","pepper"];
@@ -984,9 +986,9 @@ function renderStockPills(){$("stockCropPills").innerHTML=["arecanut","coconut",
  stockAvgCalc();coconutAvgCalc();renderStockAutoForm();}
 function pickStockCrop(k){stockCrop=k;renderStockPills()}
 function pickStockAge(a){stockAge=a;renderStockPills()}
-function stockAvgCalc(){var el=$("stockAvg");if(!el)return;var bags=parseFloat($("sBags").value)||0,kg=parseFloat($("sKg").value)||0;
- if(bags>0&&kg>0)el.innerHTML="Avg <b>"+fmtNum(Math.round(kg/bags*10)/10)+" kg / bag</b> • "+fmtNum(kg)+" ÷ "+fmtNum(bags)+" bags<br><span class=\"muted\">Drying kazhinju kg kuranjal pinne update cheyyam.</span>";
- else el.innerHTML="Bags + total kg add cheythal <b>avg kg / bag</b> kanikkum. Drying kazhinju kg pinne update cheyyam."}
+function stockAvgCalc(){var el=$("stockAvg");if(!el)return;var bags=Math.max(0,parseFloat($("sBags").value)||0),kg=Math.max(0,parseFloat($("sKg").value)||0);
+ if(kg>0){var lines=[];if(bags>0)lines.push("Avg <b>"+fmtNum(Math.round(kg/bags*10)/10)+" kg / bag</b> • "+fmtNum(kg)+" ÷ "+fmtNum(bags)+" bags");lines.push("<b>"+arecanutPeelText(kg)+"</b> (75% of "+fmtNum(kg)+" kg)");el.innerHTML=lines.join("<br>")+"<br><span class=\"muted\">Peel cheythal kittunna real adka estimate aanu. Drying kazhinju kg kuranjal pinne update cheyyam.</span>"}
+ else el.innerHTML="Total kg add cheythal <b>est. peel kg</b> kanikkum (75% — e.g. 40 kg → ~30 kg). Bags-um undenkil avg kg / bag-um kanikkum."}
 function coconutAvgCalc(){var count=parseFloat($("sCount")&&$("sCount").value)||0;if(count<0)count=0;var kg=$("coconutAvgKg"),note=$("coconutAvgNote");if(kg)kg.textContent=coconutAvgText(count);if(note)note.textContent=fmtNum(count)+" ÷ 2"}
 function openStock(id){stockEditId=id||null;var x=(state.stocks||[]).find(function(y){return y.id===id});
  $("stockTitle").textContent=x?"Edit stock":"Add stock";
