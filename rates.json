@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T05:05:00Z",
+  "checkedAt": "2026-12-29T08:54:54Z",
   "crops": [
     {
       "date": "2026-12-28",
@@ -22,36 +22,36 @@
       "unit": "quintal"
     },
     {
-      "date": "2026-12-22",
       "key": "coconut",
-      "market": "Neeleswaram, Kasaragod",
       "name": "Coconut",
-      "note": "₹54/kg",
-      "price": 5400,
-      "source": "Agmarknet",
-      "unit": "quintal"
+      "price": 5500,
+      "unit": "quintal",
+      "market": "Manjeswaram, Kasaragod",
+      "date": "2026-12-24",
+      "source": "Agmarknet via farmer.in",
+      "note": "₹55/kg"
     },
     {
-      "date": "2026-12-23",
       "key": "pepper",
-      "market": "Kannur, Kerala",
       "name": "Black Pepper",
-      "note": "",
       "price": 70000,
+      "unit": "quintal",
+      "market": "Kannur, Kerala",
+      "date": "2026-12-28",
       "source": "Agmarknet via farmer.in",
-      "unit": "quintal"
+      "note": ""
     },
     {
-      "date": "2026-12-23",
       "key": "cocoa",
-      "market": "Pulpally, Kerala",
       "name": "Cocoa",
-      "note": "₹149/kg",
-      "price": 14900,
+      "price": 14700,
+      "unit": "quintal",
+      "market": "Pulpally, Kerala",
+      "date": "2026-12-26",
       "source": "Agmarknet via farmer.in",
-      "unit": "quintal"
+      "note": "₹147/kg"
     }
   ],
-  "source": "Arecanut New/Old: Kerala Ecostat Kasaragod district average (ecostat.kerala.gov.in/data-subset/533). Coconut/pepper/cocoa: Agmarknet mandi rates (Kasaragod first; Kerala fallback). Checked 4x daily; each rate shows its own report date. Never invented.",
-  "updatedAt": "2026-12-29T05:05:00Z"
+  "source": "Arecanut New/Old: Kerala Ecostat Kasaragod district average. Coconut/pepper/cocoa: Agmarknet mandi rates (Kasaragod first; Kerala fallback). Checked 4x daily; each rate shows its own report date. Never invented.",
+  "updatedAt": "2026-12-29T08:54:54Z"
 }
