@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:20 STOCKS AUTO FORM -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:21 COCONUT AVG KG -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -248,6 +248,9 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 .stockRow .sv{font-weight:800;font-size:13.5px;white-space:nowrap;text-align:right}
 .stockAvg{margin-top:12px;background:#22c55e1f;border:1px solid #22c55e55;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:var(--slate)}
 .stockAvg b{color:#4ade80}
+.coconutAvgBox{margin-top:0;background:#22c55e1f;border:1px solid #22c55e55;border-radius:12px;padding:9px 11px;min-height:49px;display:flex;flex-direction:column;justify-content:center}
+.coconutAvgBox b{color:#4ade80;font-size:16px;line-height:1.15;white-space:nowrap}
+.coconutAvgBox span{color:var(--muted);font-size:10.5px;font-weight:700;margin-top:2px;white-space:nowrap}
 .autoOldForm{margin-top:14px;background:#0f172a59;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
 .autoCheck{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;padding:2px 0;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .autoCheckBox{flex:0 0 26px;width:26px;height:26px;border-radius:8px;border:2px solid #ffffff55;background:#0f172a66;display:flex;align-items:center;justify-content:center;color:transparent;font-size:16px;font-weight:900;transition:background .18s,border-color .18s,color .18s}
@@ -314,7 +317,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:9px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v20 Stocks Auto Form</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v21 Coconut Avg Kg</p></div>
 </section>
 </div>
 
@@ -352,7 +355,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 <label>Select crop</label><div class="subPills" id="stockCropPills"></div>
 <label>New / Old</label><div class="subPills" id="stockAgePills"></div>
 <div id="stockArecanutFields"><div class="row"><div><label>Number of bags</label><input id="sBags" type="number" inputmode="decimal" placeholder="0" oninput="stockAvgCalc()"></div><div><label>Total kg</label><input id="sKg" type="number" inputmode="decimal" placeholder="0" oninput="stockAvgCalc()"></div></div><div class="stockAvg" id="stockAvg"></div></div>
-<div id="stockCoconutFields" style="display:none"><label>Number of coconuts</label><input id="sCount" type="number" inputmode="decimal" placeholder="0"></div>
+<div id="stockCoconutFields" style="display:none"><div class="row"><div><label>Number of coconuts</label><input id="sCount" type="number" inputmode="decimal" placeholder="0" oninput="coconutAvgCalc()"></div><div><label>Avg kg</label><div class="coconutAvgBox" id="coconutAvgBox" aria-live="polite"><b id="coconutAvgKg">Avg 0 kg</b><span id="coconutAvgNote">0 ÷ 2</span></div></div></div></div>
 <div id="stockPepperFields" style="display:none"><label>Number of kg</label><input id="sPepperKg" type="number" inputmode="decimal" placeholder="0"></div>
 <label>Date added</label><input id="sAdded" type="date" onchange="stockAutoNote()">
 <div class="autoOldForm" id="stockAutoForm"><button class="autoCheck" id="stockAutoCheck" type="button" role="checkbox" aria-checked="false" onclick="toggleStockAutoForm()"><span class="autoCheckBox" aria-hidden="true">✓</span><span class="autoCheckTx"><b>Auto convert New → Old</b><span id="stockAutoHint">Click cheythal period add cheyyam</span></span></button>
@@ -922,9 +925,11 @@ function stockTot(crop,age){var t={bags:0,kg:0,count:0};
  (state.stocks||[]).forEach(function(x){if(x.crop!==crop)return;if(age&&x.age!==age)return;
   t.bags+=+x.bags||0;t.kg+=+x.kg||0;t.count+=+x.count||0});return t}
 function stockQty(crop,t){return crop==="coconut"?t.count:t.kg}
+function coconutAvgKg(count){return (+count||0)/2}
+function coconutAvgText(count){return "Avg "+fmtNum(coconutAvgKg(count))+" kg"}
 function stockValText(crop,t){if(crop==="arecanut"){var p=[];if(t.bags>0)p.push(fmtNum(t.bags)+" bags");if(t.kg>0)p.push(fmtNum(t.kg)+" kg");return p.join(" • ")||"0"}
- if(crop==="coconut")return fmtNum(t.count)+" nos";return fmtNum(t.kg)+" kg"}
-function stockAvgText(t){return (t.bags>0&&t.kg>0)?("Avg "+fmtNum(Math.round(t.kg/t.bags*10)/10)+" kg / bag"):""}
+ if(crop==="coconut")return fmtNum(t.count)+" nos • "+coconutAvgText(t.count);return fmtNum(t.kg)+" kg"}
+function stockAvgText(crop,t){if(crop==="coconut")return t.count>0?fmtNum(t.count)+" ÷ 2":"";return (t.bags>0&&t.kg>0)?("Avg "+fmtNum(Math.round(t.kg/t.bags*10)/10)+" kg / bag"):""}
 function pieBg(parts){var total=parts.reduce(function(a,p){return a+Math.max(0,p.v)},0);
  if(!(total>0))return "#ffffff26";var acc=0,segs=[];
  parts.forEach(function(p){if(!(p.v>0))return;var from=acc/total*360;acc+=p.v;var to=acc/total*360;
@@ -933,7 +938,7 @@ function pieBg(parts){var total=parts.reduce(function(a,p){return a+Math.max(0,p
 function donutHtml(parts,centre,sub){return '<div class="donut" style="background:'+pieBg(parts)+'"><div class="donutIn"><div><b>'+esc(centre)+'</b><span>'+esc(sub)+'</span></div></div></div>'}
 function ageBoxHtml(crop,age){var c=STOCK_CROPS[crop],t=stockTot(crop,age);
  var col=age==="new"?c.newCol:c.oldCol;
- var sub=crop==="arecanut"?(stockAvgText(t)||"Avg kg / bag"):(crop==="coconut"?"Number of coconuts":"Number of kg");
+ var sub=crop==="arecanut"?(stockAvgText(crop,t)||"Avg kg / bag"):(crop==="coconut"?(stockAvgText(crop,t)||"Avg kg (count ÷ 2)"):"Number of kg");
  return '<div class="ageBox" style="border-left-color:'+col+'"><span class="agePill" style="background:'+col+'">'+(age==="new"?"New":"Old")+'</span><b>'+esc(stockValText(crop,t))+'</b><span>'+esc(sub)+'</span></div>'}
 function renderStocks(){applyStockAutoOld(true);var wrap=$("stockPages");if(!wrap)return;
  var crops=["arecanut","coconut","pepper"];
@@ -956,7 +961,7 @@ function renderStocks(){applyStockAutoOld(true);var wrap=$("stockPages");if(!wra
  var list=(state.stocks||[]).slice().sort(function(a,b){return (order[a.crop]-order[b.crop])||((a.age==="new"?0:1)-(b.age==="new"?0:1))||String(b.updatedAt||"").localeCompare(String(a.updatedAt||""))});
  $("stockList").innerHTML=list.length?list.map(function(x){var c=STOCK_CROPS[x.crop]||STOCK_CROPS.arecanut;
   var col=x.age==="new"?c.newCol:c.oldCol;var t={bags:+x.bags||0,kg:+x.kg||0,count:+x.count||0};
-  var _cd=stockConvertDate(x);var sub=[stockAvgText(t),x.addedAt?"Added "+fmtDate(x.addedAt):"",x.age==="new"?(_cd?"Auto Old "+fmtDate(_cd)+" ("+stockDaysLeft(x)+"d)":"Auto Old off"):(x.convertedAt?"Old since "+fmtDate(x.convertedAt):"")].filter(Boolean).join(" • ");
+  var _cd=stockConvertDate(x);var sub=[stockAvgText(x.crop,t),x.addedAt?"Added "+fmtDate(x.addedAt):"",x.age==="new"?(_cd?"Auto Old "+fmtDate(_cd)+" ("+stockDaysLeft(x)+"d)":"Auto Old off"):(x.convertedAt?"Old since "+fmtDate(x.convertedAt):"")].filter(Boolean).join(" • ");
   return '<button type="button" class="stockRow" style="border-left-color:'+col+'" onclick="openStock(\''+x.id+'\')">'+catTile(c.name)
    +'<span class="sm"><b>'+c.name+' '+(x.age==="new"?"New":"Old")+'</b>'+(sub?'<span>'+esc(sub)+'</span>':"")+'</span>'
    +'<span class="sv" style="color:'+col+'">'+esc(stockValText(x.crop,t))+'</span></button>'}).join("")
@@ -976,12 +981,13 @@ function renderStockPills(){$("stockCropPills").innerHTML=["arecanut","coconut",
  $("stockCoconutFields").style.display=stockCrop==="coconut"?"block":"none";
  $("stockPepperFields").style.display=stockCrop==="pepper"?"block":"none";
  if(!stockEditId&&!stockAutoTouched&&$("sAutoDays"))$("sAutoDays").value=stockDefaultAutoDays(stockCrop);
- stockAvgCalc();renderStockAutoForm();}
+ stockAvgCalc();coconutAvgCalc();renderStockAutoForm();}
 function pickStockCrop(k){stockCrop=k;renderStockPills()}
 function pickStockAge(a){stockAge=a;renderStockPills()}
 function stockAvgCalc(){var el=$("stockAvg");if(!el)return;var bags=parseFloat($("sBags").value)||0,kg=parseFloat($("sKg").value)||0;
  if(bags>0&&kg>0)el.innerHTML="Avg <b>"+fmtNum(Math.round(kg/bags*10)/10)+" kg / bag</b> • "+fmtNum(kg)+" ÷ "+fmtNum(bags)+" bags<br><span class=\"muted\">Drying kazhinju kg kuranjal pinne update cheyyam.</span>";
  else el.innerHTML="Bags + total kg add cheythal <b>avg kg / bag</b> kanikkum. Drying kazhinju kg pinne update cheyyam."}
+function coconutAvgCalc(){var count=parseFloat($("sCount")&&$("sCount").value)||0;if(count<0)count=0;var kg=$("coconutAvgKg"),note=$("coconutAvgNote");if(kg)kg.textContent=coconutAvgText(count);if(note)note.textContent=fmtNum(count)+" ÷ 2"}
 function openStock(id){stockEditId=id||null;var x=(state.stocks||[]).find(function(y){return y.id===id});
  $("stockTitle").textContent=x?"Edit stock":"Add stock";
  stockCrop=x?x.crop:"arecanut";stockAge=x?x.age:"new";
