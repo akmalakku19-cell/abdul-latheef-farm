@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:14 ENTRY CLEAN GLASS -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:15 LEDGER FILTER -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -142,6 +142,18 @@ nav button.on{color:#fff;background:#38bdf840}
 .filterPills{display:flex;gap:7px;margin:10px 0}
 .filterPills button{border:1px solid var(--line);background:#ffffff14;color:var(--slate);border-radius:999px;padding:8px 16px;font-weight:800;font-size:12.5px;min-height:36px}
 .filterPills button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ledgerMonth{display:flex;align-items:center;gap:7px;margin:10px 0 4px}
+.ledgerMonth .mBtn{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1px solid var(--line);background:#ffffff14;color:var(--accent2);display:grid;place-items:center}
+.ledgerMonth .mBtn svg{width:16px;height:16px}
+#ledgerMonthLabel{flex:1;min-width:0;text-align:center;background:#38bdf833;border:1px solid #38bdf855;color:var(--accent2);border-radius:999px;padding:9px 8px;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ledgerAllBtn{flex:0 0 auto;border:1px solid var(--line);background:#ffffff14;color:var(--slate);border-radius:999px;padding:8px 13px;font-weight:800;font-size:12.5px;min-height:36px}
+#ledgerAllBtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ledgerTotals{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:2px 0 10px}
+.ledgerTotals .lt{background:#ffffff10;border:1px solid var(--line);border-radius:12px;padding:8px 9px;min-width:0}
+.ledgerTotals .lt .l{font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.ledgerTotals .lt .v{font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.harvPreview{display:none;margin-top:14px;background:#22c55e1f;border:1px solid #22c55e55;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:var(--slate)}
+.harvPreview b{color:#4ade80}
 .periodChip{display:inline-block;background:#38bdf833;color:var(--accent2);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;margin-left:8px;vertical-align:2px}
 .ledgerPages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -4px}
 .ledgerPages::-webkit-scrollbar{display:none}
@@ -225,9 +237,9 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button>
 </section>
 
-<section class="page" id="page-ledger"><div class="card"><h2>Ledger<span class="periodChip" id="ledgerPeriod"></span></h2><input id="search" placeholder="Search category, buyer, notes, date, amount…">
+<section class="page" id="page-ledger"><div class="card"><h2>Ledger</h2><div class="ledgerMonth"><button type="button" class="mBtn" aria-label="Previous month" onclick="ledgerMonthShift(-1)"><svg class="icn" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><div id="ledgerMonthLabel">December 2026</div><button type="button" class="mBtn" aria-label="Next month" onclick="ledgerMonthShift(1)"><svg class="icn" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button><button type="button" id="ledgerAllBtn" onclick="ledgerAllMonths()">All</button></div><input id="search" placeholder="Search category, buyer, notes, date, amount…">
 <div class="filterPills" id="ledgerType"><button type="button" data-t="all" class="on">All</button><button type="button" data-t="income">Income</button><button type="button" data-t="expense">Expense</button></div>
-<div class="ledgerPages" id="ledgerList"></div><div class="pager" id="ledgerPager"></div><div class="dots" id="ledgerDots"></div>
+<div class="ledgerTotals" id="ledgerTotals"></div><div class="ledgerPages" id="ledgerList"></div><div class="pager" id="ledgerPager"></div><div class="dots" id="ledgerDots"></div>
 <p class="muted" style="text-align:center;margin:8px 0 0">Side swipe = next page • Row cheriya swipe = Edit / Delete</p></div></section>
 
 <section class="page" id="page-rates"><div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-14 15"/><path d="M5 19c3-6 7-9.5 11-11.5"/></svg>Crop rates</h2><p class="muted">App checks for newer Agmarknet mandi rates every 15 minutes. Mandi prices are reported daily (markets do not report every day), so each rate shows its own mandi date. Your buyer rate may differ. Manual updates always win and are labelled MANUAL.</p><p class="muted" id="ratesChecked" style="font-weight:700;color:var(--gold)"></p><div id="ratesList"></div>
@@ -244,7 +256,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:9px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v14 Entry Clean</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v15 Ledger Filter</p></div>
 </section>
 </div>
 
@@ -260,7 +272,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 <button class="popPill popExp" onclick="popAdd('expense')"><svg class="icn" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg>Expense</button>
 </div></div>
 
-<div class="sheetWrap" id="harvWrap"><div class="sheet"><div class="sheetHead"><h2 id="harvTitle">Add reminder</h2><button class="xBtn" aria-label="Close" onclick="closeHarvest()"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><label>Crop preset</label><div class="subPills" id="cropPresets"><button type="button" class="subPill" onclick="pickCrop('Arecanut (Adka)',45)">Arecanut (Adka)</button><button type="button" class="subPill" onclick="pickCrop('Coconut (Thenga)',35)">Coconut (Thenga)</button><button type="button" class="subPill" onclick="pickCrop('Pepper (Kurumulak)',90)">Pepper (Kurumulak)</button></div><label>Crop</label><input id="hCrop" placeholder="Arecanut (Adka) / Coconut / Pepper"><label>Last picked date</label><input type="date" id="hLast"><label>Cycle days (next picking)</label><input type="number" id="hCycle" inputmode="numeric" placeholder="45"><label>Remind days before</label><input type="number" id="hRemind" inputmode="numeric" value="10"><div class="row" style="margin-top:16px"><button class="btn2" onclick="closeHarvest()">Cancel</button><button class="btn" id="harvDelete" style="background:#b3261e;display:none" onclick="deleteHarvest()">Delete</button><button class="btn" onclick="saveHarvest()">Save</button></div></div></div><div class="sheetWrap" id="entryWrap"><div class="sheet" id="entrySheet"><div class="sheetHead"><h2 id="entryTitle">Add entry</h2><button class="xBtn" aria-label="Close" onclick="closeEntry()"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sheetWrap" id="harvWrap"><div class="sheet"><div class="sheetHead"><h2 id="harvTitle">Add reminder</h2><button class="xBtn" aria-label="Close" onclick="closeHarvest()"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><label>Crop preset</label><div class="subPills" id="cropPresets"><button type="button" class="subPill" onclick="pickCrop('Arecanut (Adka)',45)">Arecanut (Adka)</button><button type="button" class="subPill" onclick="pickCrop('Coconut (Thenga)',35)">Coconut (Thenga)</button><button type="button" class="subPill" onclick="pickCrop('Pepper (Kurumulak)',90)">Pepper (Kurumulak)</button></div><label>Crop</label><input id="hCrop" placeholder="Arecanut (Adka) / Coconut / Pepper" oninput="harvPresetSync()"><label>Last picked date</label><input type="date" id="hLast" onchange="harvPreview()"><label>Cycle days (next picking)</label><input type="number" id="hCycle" inputmode="numeric" placeholder="45" oninput="harvPreview()"><label>Remind days before</label><input type="number" id="hRemind" inputmode="numeric" value="10" oninput="harvPreview()"><div class="harvPreview" id="harvPreview"></div><div class="row" style="margin-top:16px"><button class="btn2" onclick="closeHarvest()">Cancel</button><button class="btn" id="harvDelete" style="background:#b3261e;display:none" onclick="deleteHarvest()">Delete</button><button class="btn" onclick="saveHarvest()">Save</button></div></div></div><div class="sheetWrap" id="entryWrap"><div class="sheet" id="entrySheet"><div class="sheetHead"><h2 id="entryTitle">Add entry</h2><button class="xBtn" aria-label="Close" onclick="closeEntry()"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="toggle"><button id="togInc" onclick="setType('income')">Income</button><button id="togExp" onclick="setType('expense')">Expense</button></div>
 <label>Date</label><input type="date" id="fDate">
 <label>Category</label><input type="hidden" id="fCat"><button type="button" class="pickBtn" id="catPickBtn" onclick="openCatPicker()"><span id="catPickLabel">Select category</span><svg class="icn" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button>
@@ -443,26 +455,33 @@ async function checkRates(){if(_ratesBusy)return;_ratesBusy=true;
 setInterval(checkRates,900000);
 document.addEventListener("visibilitychange",function(){
  if(document.visibilityState==="visible"&&(!state.rateMeta||!state.rateMeta.lastChecked||Date.now()-state.rateMeta.lastChecked>900000))checkRates();});
-var ledgerType="all",ledgerPage=0,ledgerSig="";
+var ledgerType="all",ledgerPage=0,ledgerSig="",ledgerMonth=todayStr().slice(0,7);
+function ledgerMonthLabel(){if(ledgerMonth==="all")return "All months";return new Date(ledgerMonth+"-01T00:00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"})}
+function ledgerMonthShift(d){var base=ledgerMonth==="all"?todayStr().slice(0,7):ledgerMonth;var dt=new Date(base+"-01T00:00:00");dt.setMonth(dt.getMonth()+d);ledgerMonth=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0");render()}
+function ledgerAllMonths(){ledgerMonth=ledgerMonth==="all"?todayStr().slice(0,7):"all";render()}
 function render(){renderTicker();var list=periodEntries(),t=totals(list),r=periodRange();
  $("periodLabel").textContent=r.label+" • "+list.length+" entries";
  $("periodBtnLabel").textContent=period==="this"?"This month":period==="last"?"Last month":period==="year"?"This year":period==="all"?"All time":"Custom";
  document.querySelectorAll("#periodBar button.opt").forEach(function(b){var on=b.dataset.p===period;b.classList.toggle("on",on);var c=b.querySelector(".chk");if(c)c.textContent=on?"✓":""});
- $("ledgerPeriod").textContent=r.label;$("analystPeriod").textContent=r.label;
+ $("analystPeriod").textContent=r.label;
  $("kInc").textContent=fmt(t.inc);$("kExp").textContent=fmt(t.exp);$("kNet").textContent=fmt(t.net);$("kCash").textContent=fmt(t.cash);$("kBank").textContent=fmt(t.bank);
  $("lineChart").innerHTML=lineChart(list);$("catBars").innerHTML=catBars(list);var _hc=$("homeCat");if(_hc)_hc.innerHTML=catBars(list);
  var mk=budgetMonth();$("budgetTitle").textContent="Monthly budget • "+new Date(mk+"-01T00:00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"});
  $("budgetAnalyst").innerHTML=budgetHtml(true);var _hb=$("homeBudget");if(_hb)_hb.innerHTML=budgetHtml(false);var _hbt=$("homeBudgetTitle");if(_hbt)_hbt.textContent=$("budgetTitle").textContent;
  $("recent").innerHTML=list.slice(0,6).map(entryHtml).join("")||'<p class="muted">No entries yet. Tap + to add first entry.</p>';
  var q=($("search").value||"").toLowerCase();
- var ll=list.filter(function(e){if(ledgerType!=="all"&&e.type!==ledgerType)return false;
+ $("ledgerMonthLabel").textContent=ledgerMonthLabel();$("ledgerAllBtn").classList.toggle("on",ledgerMonth==="all");
+ var monthList=state.entries.filter(function(e){return ledgerMonth==="all"||String(e.date).slice(0,7)===ledgerMonth}).sort(function(a,b){return b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))});
+ var lt=totals(monthList);
+ $("ledgerTotals").innerHTML='<div class="lt"><div class="l">Income</div><div class="v inc">'+fmt(lt.inc)+'</div></div><div class="lt"><div class="l">Expense</div><div class="v exp">'+fmt(lt.exp)+'</div></div><div class="lt"><div class="l">Net • '+monthList.length+'</div><div class="v net">'+fmt(lt.net)+'</div></div>';
+ var ll=monthList.filter(function(e){if(ledgerType!=="all"&&e.type!==ledgerType)return false;
   var hay=(e.category+" "+(e.subcat||"")+" "+(e.party||"")+" "+(e.notes||"")+" "+e.date+" "+fmtDate(e.date)+" "+((+e.cash||0)+(+e.bank||0))+" "+e.type).toLowerCase();
   return !q||hay.includes(q)});
- var sig=period+"|"+ledgerType+"|"+q+"|"+r.from+"|"+r.to;
+ var sig=ledgerMonth+"|"+ledgerType+"|"+q;
  if(sig!==ledgerSig){ledgerSig=sig;ledgerPage=0}
  var pages=Math.max(1,Math.ceil(ll.length/10));if(ledgerPage>=pages)ledgerPage=pages-1;if(ledgerPage<0)ledgerPage=0;
  var chunks=[];for(var i=0;i<ll.length;i+=10)chunks.push(ll.slice(i,i+10));if(!chunks.length)chunks=[[]];
- $("ledgerList").innerHTML=chunks.map(function(c){return '<div class="ledgerPage">'+(c.map(entryHtml).join("")||'<p class="muted">No entries found.</p>')+'</div>'}).join("");
+ $("ledgerList").innerHTML=chunks.map(function(c){return '<div class="ledgerPage">'+(c.map(entryHtml).join("")||'<p class="muted">No '+(ledgerType==="all"?"":ledgerType+" ")+'entries in '+esc(ledgerMonthLabel())+'.</p>')+'</div>'}).join("");
  var lp=$("ledgerList");lp.scrollLeft=ledgerPage*lp.clientWidth;
  $("ledgerPager").innerHTML=pages>1?'<button type="button" '+(ledgerPage===0?"disabled":"")+' onclick="ledgerGo('+(ledgerPage-1)+')" aria-label="Previous page"><svg class="icn" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><span class="pgInfo">Page '+(ledgerPage+1)+' of '+pages+'<br><span class="muted">Showing '+(ll.length?(ledgerPage*10+1):0)+'–'+Math.min(ll.length,(ledgerPage+1)*10)+' of '+ll.length+'</span></span><button type="button" '+(ledgerPage>=pages-1?"disabled":"")+' onclick="ledgerGo('+(ledgerPage+1)+')" aria-label="Next page"><svg class="icn" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>':"";
  $("ledgerDots").innerHTML=pages>1?chunks.map(function(_,i2){return '<i class="'+(i2===ledgerPage?"on":"")+'"></i>'}).join(""):"";
@@ -793,7 +812,14 @@ function renderHarvest(){var b=$("harvBanner");var due=harvDue();var bd=$("harvB
 var el=$("harvList");if(!el)return;var list=(state.harvest||[]).slice().sort(function(a,b){return harvDays(a)-harvDays(b)});
 el.innerHTML=list.length?list.map(function(h){var d=harvDays(h),next=harvNext(h),rem=new Date(next);rem.setDate(rem.getDate()-(+h.remindDays||10));var cls=d<0?"over":d<=(+h.remindDays||10)?"soon":"";var lab=d<0?"Overdue "+(-d)+"d":d===0?"Today":d+" days left";
 return '<div class="harvCard"><div class="harvTop"><span class="harvName">'+esc(h.crop)+'</span><span class="duePill '+cls+'">'+lab+'</span></div><div class="harvMeta">Last picked: '+fmtDate(h.lastPicked)+' • Cycle: '+h.cycleDays+' days<br>Next picking: <b>'+fmtDate(next.getFullYear()+"-"+String(next.getMonth()+1).padStart(2,"0")+"-"+String(next.getDate()).padStart(2,"0"))+'</b> • Reminder: '+fmtDate(rem.getFullYear()+"-"+String(rem.getMonth()+1).padStart(2,"0")+"-"+String(rem.getDate()).padStart(2,"0"))+' ('+(+h.remindDays||10)+' days mumb)</div><div class="harvBtns"><button class="pickedBtn" onclick="pickedToday(\''+h.id+'\')">Picked ✓</button><button class="editBtn" onclick="openHarvest(\''+h.id+'\')">Edit</button></div></div>'}).join(""):'<p class="muted" style="text-align:center;padding:20px">No reminders yet. + Add reminder tap cheyyu — Adka, Thenga, Pepper.</p>'}
-function openHarvest(id){harvEditId=id||null;var h=(state.harvest||[]).find(function(x){return x.id===id});$("harvTitle").textContent=h?"Edit reminder":"Add reminder";$("hCrop").value=h?h.crop:"";$("hLast").value=h?h.lastPicked:todayStr();$("hCycle").value=h?h.cycleDays:"";$("hRemind").value=h?(h.remindDays||10):10;$("harvDelete").style.display=h?"block":"none";$("harvWrap").classList.add("on")}
+function harvPresetSync(){var v=$("hCrop").value.trim();document.querySelectorAll("#cropPresets .subPill").forEach(function(b){b.classList.toggle("on",b.textContent.trim()===v)});harvPreview()}
+function harvPreview(){var el=$("harvPreview");if(!el)return;var last=$("hLast").value,cycle=parseInt($("hCycle").value),rem=parseInt($("hRemind").value);if(isNaN(rem)||rem<0)rem=10;
+ if(!last||!(cycle>0)){el.style.display="none";el.innerHTML="";return}
+ var next=new Date(last+"T00:00:00");next.setDate(next.getDate()+cycle);var remD=new Date(next);remD.setDate(remD.getDate()-rem);
+ function ds2(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+ el.style.display="block";el.innerHTML="Next picking: <b>"+fmtDate(ds2(next))+"</b> • Reminder: <b>"+fmtDate(ds2(remD))+"</b> ("+rem+" days mumb)"}
+function pickCrop(name,cycle){$("hCrop").value=name;$("hCycle").value=cycle;if(!$("hLast").value)$("hLast").value=todayStr();if(!$("hRemind").value)$("hRemind").value=10;harvPresetSync();toast(name+" • "+cycle+" days auto fill ✓")}
+function openHarvest(id){harvEditId=id||null;var h=(state.harvest||[]).find(function(x){return x.id===id});$("harvTitle").textContent=h?"Edit reminder":"Add reminder";$("hCrop").value=h?h.crop:"";$("hLast").value=h?h.lastPicked:todayStr();$("hCycle").value=h?h.cycleDays:"";$("hRemind").value=h?(h.remindDays||10):10;$("harvDelete").style.display=h?"block":"none";$("harvWrap").classList.add("on");harvPresetSync()}
 function closeHarvest(){$("harvWrap").classList.remove("on")}
 function saveHarvest(){var crop=$("hCrop").value.trim(),last=$("hLast").value,cycle=parseInt($("hCycle").value),rem=parseInt($("hRemind").value);if(!crop||!last||!(cycle>0)){toast("Crop, date, cycle days venam");return}if(isNaN(rem)||rem<0)rem=10;state.harvest=state.harvest||[];if(harvEditId){var h=state.harvest.find(function(x){return x.id===harvEditId});Object.assign(h,{crop:crop,lastPicked:last,cycleDays:cycle,remindDays:rem})}else state.harvest.push({id:"h"+Date.now(),crop:crop,lastPicked:last,cycleDays:cycle,remindDays:rem});save();closeHarvest();renderHarvest();toast("Reminder saved ✓")}
 function deleteHarvest(){if(!confirm("Delete this reminder?"))return;state.harvest=state.harvest.filter(function(x){return x.id!==harvEditId});save();closeHarvest();renderHarvest()}
