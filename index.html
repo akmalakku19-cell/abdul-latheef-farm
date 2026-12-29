@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:18 STOCKS AUTO OLD -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:19 STOCKS AUTO CHECKBOX -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -251,6 +251,12 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 .autoOldCard{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin:12px 0 4px;box-shadow:0 10px 28px #00000040}
 .autoOldCard h3{margin:0 0 4px;font-size:14.5px}
 .autoOldCard .muted{font-size:11.5px;line-height:1.5}
+.autoCheck{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;padding:2px 0;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.autoCheckBox{flex:0 0 26px;width:26px;height:26px;border-radius:8px;border:2px solid #ffffff55;background:#0f172a66;display:flex;align-items:center;justify-content:center;color:transparent;font-size:16px;font-weight:900;transition:background .18s,border-color .18s,color .18s}
+.autoCheck.on .autoCheckBox{background:var(--sky);border-color:var(--sky);color:#082f49;box-shadow:0 6px 16px #38bdf855}
+.autoCheckTx{flex:1;min-width:0}.autoCheckTx b{display:block;font-size:14.5px}.autoCheckTx span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.4}
+.autoOldOptions{display:none}.autoOldOptions.on{display:block;animation:autoReveal .22s ease both}
+@keyframes autoReveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .autoOldRow{display:flex;align-items:center;gap:9px;margin-top:9px}
 .autoOldRow label{flex:1;margin:0;font-size:13px;font-weight:700}
 .autoOldRow input{width:92px;text-align:center;padding:9px 8px}
@@ -304,11 +310,12 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <div class="stockPages" id="stockPages" onscroll="stockScroll()"></div>
  <div class="dots" id="stockDots"></div>
  <div class="stockSwipeHint" id="stockHint"></div>
- <div class="autoOldCard"><h3>Auto New → Old</h3><p class="muted">New stock add cheytha date muthal ee days kazhinjal automatic aayi <b>Old</b> aavum. Oro crop-inum separate days set cheyyam. <b>0</b> vechal aa crop auto convert aavilla.</p>
+ <div class="autoOldCard"><button class="autoCheck" id="autoOldCheck" type="button" role="checkbox" aria-checked="false" onclick="toggleStockAutoOld()"><span class="autoCheckBox" aria-hidden="true">✓</span><span class="autoCheckTx"><b>Auto convert New → Old</b><span id="autoOldCheckHint">Click cheythal period set cheyyam</span></span></button>
+ <div class="autoOldOptions" id="autoOldOptions"><p class="muted" style="margin-top:9px">New stock add cheytha date muthal ee days kazhinjal automatic aayi <b>Old</b> aavum. Oro crop-inum separate period set cheyyam. <b>0</b> vechal aa crop auto convert aavilla.</p>
  <div class="autoOldRow"><label for="autoOldArecanut">Arecanut</label><input id="autoOldArecanut" type="number" inputmode="numeric" min="0" step="1" onchange="setStockAutoDays('arecanut',this.value)"><span>days</span></div>
  <div class="autoOldRow"><label for="autoOldCoconut">Coconut</label><input id="autoOldCoconut" type="number" inputmode="numeric" min="0" step="1" onchange="setStockAutoDays('coconut',this.value)"><span>days</span></div>
  <div class="autoOldRow"><label for="autoOldPepper">Pepper</label><input id="autoOldPepper" type="number" inputmode="numeric" min="0" step="1" onchange="setStockAutoDays('pepper',this.value)"><span>days</span></div>
- <div class="autoOldNext" id="autoOldNext"></div></div>
+ <div class="autoOldNext" id="autoOldNext"></div></div></div>
  <h3 style="margin:16px 0 4px;font-size:14.5px">Stock list</h3>
  <div id="stockList"></div>
 </section>
@@ -316,7 +323,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:9px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v18 Stocks Auto Old</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v19 Stocks Auto Checkbox</p></div>
 </section>
 </div>
 
@@ -905,18 +912,21 @@ var STOCK_CROPS={arecanut:{name:"Arecanut",col:"#fbbf24",newCol:"#fbbf24",oldCol
 var stockPage=0,stockEditId=null,stockCrop="arecanut",stockAge="new",_stockScrollT=null;
 function fmtNum(n){n=+n||0;return n.toLocaleString("en-IN",{maximumFractionDigits:2})}
 function stockAutoDays(crop){var d=state.settings&&state.settings.stockAutoOldDays?parseInt(state.settings.stockAutoOldDays[crop],10):365;return isNaN(d)?365:Math.max(0,d)}
+function stockAutoEnabled(){var st=state.settings||{};return st.stockAutoOldEnabled===true}
+function toggleStockAutoOld(){var on=!stockAutoEnabled();state.settings=state.settings||{};state.settings.stockAutoOldEnabled=on;save();var n=on?applyStockAutoOld(false):0;renderStocks();toast(on?("Auto convert on ✓ period set cheyyam"+(n?" • "+n+" stock Old aayi":"")):"Auto convert off ✓")}
 function addDaysStr(ds,days){var d=new Date(ds+"T00:00:00");if(isNaN(d))return "";d.setDate(d.getDate()+days);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function stockConvertDate(x){if(!x||x.age!=="new")return "";var days=stockAutoDays(x.crop);if(!(days>0))return "";return addDaysStr(x.addedAt||x.updatedAt||todayStr(),days)}
+function stockConvertDate(x){if(!x||x.age!=="new"||!stockAutoEnabled())return "";var days=stockAutoDays(x.crop);if(!(days>0))return "";return addDaysStr(x.addedAt||x.updatedAt||todayStr(),days)}
 function stockDaysLeft(x){var cd=stockConvertDate(x);if(!cd)return null;return Math.round((new Date(cd+"T00:00:00")-new Date(todayStr()+"T00:00:00"))/86400000)}
 function applyStockAutoOld(notify){var changed=[];(state.stocks||[]).forEach(function(x){if(x.age!=="new")return;if(!x.addedAt)x.addedAt=x.updatedAt||todayStr();var cd=stockConvertDate(x);if(cd&&todayStr()>=cd){x.age="old";x.convertedAt=cd;x.autoConverted=true;x.updatedAt=todayStr();changed.push(x)}});
  if(changed.length){save();if(notify)toast(changed.length+" stock auto Old aayi ✓")}return changed.length}
-function setStockAutoDays(crop,val){var d=parseInt(val,10);if(isNaN(d)||d<0)d=0;state.settings=state.settings||{};state.settings.stockAutoOldDays=state.settings.stockAutoOldDays||{};state.settings.stockAutoOldDays[crop]=d;save();var n=applyStockAutoOld(false);renderStocks();toast(STOCK_CROPS[crop].name+" auto Old: "+(d>0?d+" days":"off")+(n?" • "+n+" stock Old aayi":"")+" ✓")}
-function renderStockAutoSettings(){["arecanut","coconut","pepper"].forEach(function(k){var el=$("autoOld"+k.charAt(0).toUpperCase()+k.slice(1));if(el&&document.activeElement!==el)el.value=stockAutoDays(k)});
+function setStockAutoDays(crop,val){var d=parseInt(val,10);if(isNaN(d)||d<0)d=0;state.settings=state.settings||{};state.settings.stockAutoOldDays=state.settings.stockAutoOldDays||{};state.settings.stockAutoOldDays[crop]=d;if(d>0)state.settings.stockAutoOldEnabled=true;save();var n=applyStockAutoOld(false);renderStocks();toast(STOCK_CROPS[crop].name+" auto Old: "+(d>0?d+" days":"off")+(n?" • "+n+" stock Old aayi":"")+" ✓")}
+function renderStockAutoSettings(){var _on=stockAutoEnabled();var _chk=$("autoOldCheck");if(_chk){_chk.classList.toggle("on",_on);_chk.setAttribute("aria-checked",_on?"true":"false")}var _opt=$("autoOldOptions");if(_opt)_opt.classList.toggle("on",_on);var _hint=$("autoOldCheckHint");if(_hint)_hint.textContent=_on?"Period kazhinjal New stock automatic Old aavum":"Click cheythal period set cheyyam";["arecanut","coconut","pepper"].forEach(function(k){var el=$("autoOld"+k.charAt(0).toUpperCase()+k.slice(1));if(el&&document.activeElement!==el)el.value=stockAutoDays(k)});
  var next=null;(state.stocks||[]).forEach(function(x){var cd=stockConvertDate(x);if(cd&&(!next||cd<next.cd))next={x:x,cd:cd}});
- var el=$("autoOldNext");if(el)el.innerHTML=next?("Next auto Old: <b>"+esc(STOCK_CROPS[next.x.crop].name)+" New → Old</b> on <b>"+fmtDate(next.cd)+"</b> ("+stockDaysLeft(next.x)+" days left)"):((state.stocks||[]).some(function(x){return x.age==="new"})?"New stock und, pakshe auto convert off aanu (days 0).":"Ippol New stock illa — add cheythal ee days kazhinju automatic Old aavum.")}
+ var el=$("autoOldNext");if(el)el.innerHTML=!_on?"Auto convert off aanu — checkbox click cheythal period options kanikkum.":next?("Next auto Old: <b>"+esc(STOCK_CROPS[next.x.crop].name)+" New → Old</b> on <b>"+fmtDate(next.cd)+"</b> ("+stockDaysLeft(next.x)+" days left)"):((state.stocks||[]).some(function(x){return x.age==="new"})?"New stock und, pakshe auto convert off aanu (days 0).":"Ippol New stock illa — add cheythal ee days kazhinju automatic Old aavum.")}
 function stockAutoNote(){var el=$("stockAutoNote");if(!el)return;var added=($("sAdded")&&$("sAdded").value)||todayStr();var days=stockAutoDays(stockCrop);
  if(stockAge!=="new"){el.innerHTML="Old stock — auto convert illa.";return}
- if(!(days>0)){el.innerHTML="<b>"+esc(STOCK_CROPS[stockCrop].name)+"</b> auto Old off aanu (0 days). Stocks page-il days set cheyyam.";return}
+ if(!stockAutoEnabled()){el.innerHTML="Auto convert off aanu. Stocks page-il checkbox click cheythu period set cheyyam.";return}
+ if(!(days>0)){el.innerHTML="<b>"+esc(STOCK_CROPS[stockCrop].name)+"</b> auto Old off aanu (0 days). Stocks page-il period set cheyyam.";return}
  el.innerHTML="Added <b>"+fmtDate(added)+"</b> • <b>"+days+" days</b> kazhinju <b>"+fmtDate(addDaysStr(added,days))+"</b> automatic <b>Old</b> aavum."}
 function stockTot(crop,age){var t={bags:0,kg:0,count:0};
  (state.stocks||[]).forEach(function(x){if(x.crop!==crop)return;if(age&&x.age!==age)return;
