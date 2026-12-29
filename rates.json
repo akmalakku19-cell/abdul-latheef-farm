@@ -1,47 +1,57 @@
 {
-  "checkedAt": "2026-12-28T21:14:48Z",
+  "checkedAt": "2026-12-29T05:05:00Z",
   "crops": [
     {
-      "key": "arecanut",
-      "name": "Arecanut",
-      "price": 43000,
-      "unit": "quintal",
-      "market": "Neeleswaram, Kasaragod",
       "date": "2026-12-28",
-      "source": "Agmarknet via farmer.in",
-      "note": ""
+      "key": "arecanutNew",
+      "market": "Kasaragod (district average)",
+      "name": "Arecanut New",
+      "note": "Adka puthiyathu (dry new)",
+      "price": 29500,
+      "source": "Kerala Ecostat — Arecanut Dry New",
+      "unit": "quintal"
     },
     {
-      "key": "pepper",
-      "name": "Black Pepper",
-      "price": 70000,
-      "unit": "quintal",
-      "market": "Kannur, Kerala",
       "date": "2026-12-28",
-      "source": "Agmarknet via farmer.in",
-      "note": ""
+      "key": "arecanutOld",
+      "market": "Kasaragod (district average)",
+      "name": "Arecanut Old",
+      "note": "Adka pazhayathu (dry old)",
+      "price": 41000,
+      "source": "Kerala Ecostat — Arecanut Dry Old",
+      "unit": "quintal"
     },
     {
+      "date": "2026-12-22",
       "key": "coconut",
-      "name": "Coconut",
-      "price": 5200,
-      "unit": "quintal",
       "market": "Neeleswaram, Kasaragod",
-      "date": "2026-12-26",
-      "source": "Agmarknet via farmer.in",
-      "note": "₹52/kg"
+      "name": "Coconut",
+      "note": "₹54/kg",
+      "price": 5400,
+      "source": "Agmarknet",
+      "unit": "quintal"
     },
     {
-      "key": "cocoa",
-      "name": "Cocoa",
-      "price": 14700,
-      "unit": "quintal",
-      "market": "Pulpally, Kerala",
-      "date": "2026-12-26",
+      "date": "2026-12-23",
+      "key": "pepper",
+      "market": "Kannur, Kerala",
+      "name": "Black Pepper",
+      "note": "",
+      "price": 70000,
       "source": "Agmarknet via farmer.in",
-      "note": "₹147/kg"
+      "unit": "quintal"
+    },
+    {
+      "date": "2026-12-23",
+      "key": "cocoa",
+      "market": "Pulpally, Kerala",
+      "name": "Cocoa",
+      "note": "₹149/kg",
+      "price": 14900,
+      "source": "Agmarknet via farmer.in",
+      "unit": "quintal"
     }
   ],
-  "source": "Agmarknet mandi rates (Kasaragod first; Kerala fallback for pepper/cocoa). Checked 4x daily; mandi reports are daily and markets do not report every day, so each crop shows its own report date.",
-  "updatedAt": "2026-12-28T21:14:48Z"
+  "source": "Arecanut New/Old: Kerala Ecostat Kasaragod district average (ecostat.kerala.gov.in/data-subset/533). Coconut/pepper/cocoa: Agmarknet mandi rates (Kasaragod first; Kerala fallback). Checked 4x daily; each rate shows its own report date. Never invented.",
+  "updatedAt": "2026-12-29T05:05:00Z"
 }

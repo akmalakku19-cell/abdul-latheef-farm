@@ -1,9 +1,9 @@
-/* Abdul Latheef Farm — cache-first app shell (farm-v9).
+/* Abdul Latheef Farm — cache-first app shell (farm-v11).
    Only farm folder files cached. rates.json always network. */
-var CACHE = "farm-v9";
+var CACHE = "farm-v11";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
-  "./apple-touch-icon.png", "./farm-logo.jpg", "./farm-sky.jpg", "./farm-mist.jpg"];
+  "./apple-touch-icon.png", "./farm-logo.jpg", "./farm-mist.jpg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });

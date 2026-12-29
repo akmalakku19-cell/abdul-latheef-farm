@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:9 MISTY DARK GLASS -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:11 MISTY BACKGROUND ONLY -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -16,8 +16,8 @@ body{background:linear-gradient(180deg,#0f172a99,#0f172ad9),url(farm-mist.jpg) c
 button{font-family:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px}
 svg.icn{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.hero{display:grid;grid-template-columns:1.28fr .72fr;margin:0 -14px;min-height:150px;background:linear-gradient(90deg,#0f172ae6,#0f172a80);backdrop-filter:blur(10px);color:#fff;overflow:hidden}
-.heroMain{padding:16px 14px 16px 18px;min-width:0}
+.hero{position:relative;margin:0 -14px;background:linear-gradient(180deg,#0f172ab8,#0f172a8c);backdrop-filter:blur(10px);color:#fff;overflow:hidden}
+.heroMain{padding:16px 62px 16px 18px;min-width:0}
 .heroTop{display:flex;align-items:center;gap:10px}
 .heroLogo{width:46px;height:46px;border-radius:13px;object-fit:cover;flex:0 0 auto}
 .heroTitle{min-width:0}.sub{color:var(--sky);font-weight:800;letter-spacing:2px;font-size:10.5px;text-transform:uppercase;white-space:nowrap}
@@ -25,7 +25,7 @@ h1{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:clamp(19px,6vw,24p
 .heroSub{margin-top:9px;font-size:12.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .loc{display:inline-flex;align-items:center;gap:5px;margin-top:9px;background:#ffffff1f;border:1px solid #ffffff33;padding:5px 10px;border-radius:999px;font-size:12px}
 .loc svg{width:13px;height:13px}
-.heroPhoto{background:url(farm-sky.jpg) center/cover;position:relative;min-height:150px}
+
 .settingsBtn{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff55;background:#0f172a66;color:#fff;display:grid;place-items:center;backdrop-filter:blur(4px)}
 .settingsBtn.on{background:var(--accent)}
 .ticker{margin:12px 0 10px;background:#0f172ab8;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -41,8 +41,8 @@ h1{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:clamp(19px,6vw,24p
 .card h2{margin:0 0 9px;font-size:15.5px;display:flex;align-items:center;gap:8px}
 .card h2 svg{color:var(--accent)}
 .muted{color:var(--muted);font-size:12.5px;line-height:1.45}
-.splitDash{display:grid;grid-template-columns:1.38fr .62fr;padding:0;overflow:hidden;background:#0f172acc;color:#fff;border:0}
-.splitLeft{padding:13px;min-width:0}.splitPhoto{background:url(farm-mist.jpg) center/cover;min-height:100%}
+.splitDash{padding:0;overflow:hidden;background:#0f172acc;color:#fff;border:0}
+.splitLeft{padding:13px;min-width:0}
 .periodBtn{display:inline-flex;align-items:center;gap:6px;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;min-height:38px}
 .periodBtn svg{width:14px;height:14px;transition:transform .22s}
 .periodBtn.open svg{transform:rotate(180deg)}
@@ -131,7 +131,7 @@ nav button.on{color:#fff;background:#38bdf840}
 .harvBanner svg{color:var(--gold)}
 .harvSmall{display:flex;align-items:center;gap:9px;background:#0f172ab8;backdrop-filter:blur(14px);border:1px solid var(--line);color:var(--slate);border-radius:14px;padding:10px 13px;margin:0 0 10px;font-weight:700;cursor:pointer;width:100%;text-align:left;font-size:13.5px}
 .harvSmall svg{color:var(--accent)}
-.harvestHero{margin:0 -14px;background:linear-gradient(180deg,#0f172a33,#0f172acc),url(farm-mist.jpg) center/cover;color:#fff;padding:16px 18px 34px}
+.harvestHero{margin:0 -14px;background:linear-gradient(180deg,#0f172a99,#0f172acc);backdrop-filter:blur(10px);color:#fff;padding:16px 18px 34px}
 .harvestHero h2{margin:0;font-size:19px;display:flex;gap:8px;align-items:center}
 .harvCard{background:#0f172ab8;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:15px;padding:12px;margin:9px 0}
 .harvTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -178,12 +178,28 @@ nav button.on{color:#fff;background:#38bdf840}
 .loadLine i{display:block;height:100%;width:45%;background:var(--sky);border-radius:99px;animation:load 1.1s ease-in-out infinite alternate}
 @keyframes load{from{transform:translateX(-60%)}to{transform:translateX(190%)}}
 @media print{body>*{display:none!important}#reportWrap{display:block!important;position:static;padding:0}.noPrint{display:none!important}.reportPage{box-shadow:none;margin:0}}
+
+.rateRow{display:flex;align-items:center;gap:10px;padding:9px 2px 9px 10px;border-left:4px solid var(--accent);border-bottom:1px solid var(--line)}
+.rateRow:last-child{border-bottom:0}
+.rateRow .rm{flex:1;min-width:0}.rateRow .rm b{font-size:13.5px}.rateRow .rm .muted{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rateRow .rp{text-align:right}.rateRow .rp b{font-size:15px;color:var(--accent2)}
+.chg{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:#ffffff14;color:var(--muted)}
+.chg.up{background:#22c55e26;color:#4ade80}.chg.dn{background:#ef444426;color:#f87171}
+.dashBar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}
+.dashBar .t{font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.6px}
+.editPill{background:#ffffff14;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 14px;font-weight:800;font-size:12.5px;cursor:pointer}
+.dashSec{position:relative}
+.secHead{display:none;align-items:center;gap:8px;background:#0f172ad9;border:1px dashed #38bdf866;border-radius:12px;padding:7px 10px;margin:0 0 8px;font-weight:800;font-size:12.5px}
+body.dashEdit .secHead{display:flex}
+.secHead .grip{cursor:grab;touch-action:none;color:var(--accent2);font-size:16px;padding:2px 6px}
+.secHead .nm{flex:1}
+.secHead button{background:#ffffff14;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:4px 9px;font-weight:800;cursor:pointer}
+.dashSec.secHidden{opacity:.45}
+body:not(.dashEdit) .dashSec.secHidden{display:none}
+.dashSec.dragging{opacity:.6;outline:2px dashed var(--accent);border-radius:16px}
 </style></head><body>
 <div class="wrap">
-<header class="hero"><div class="heroMain"><div class="heroTop"><img class="heroLogo" src="farm-logo.jpg" alt="Abdul Latheef Farm logo"><div class="heroTitle"><div class="sub">Abdul Latheef</div><h1>FARM LEDGER</h1></div></div><div class="heroSub">Income • Expense • Rates • Budget</div><span class="loc"><svg class="icn" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Kasaragod, Kerala</span></div><div class="heroPhoto"><button class="settingsBtn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false" title="Settings" onclick="toggleSettings()"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div></header>
-<div class="ticker"><div class="tickerLabel" id="tickerLabel"><span class="liveDot"></span>MANDI RATES • CHECKS 4x DAILY • DATE SHOWN</div><div class="tickerTrack" id="tickerTrack"></div></div>
-
-<div id="harvBanner"></div>
+<header class="hero"><div class="heroMain"><div class="heroTop"><img class="heroLogo" src="farm-logo.jpg" alt="Abdul Latheef Farm logo"><div class="heroTitle"><div class="sub">Abdul Latheef</div><h1>FARM LEDGER</h1></div></div><div class="heroSub">Income • Expense • Rates • Budget</div><span class="loc"><svg class="icn" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Kasaragod, Kerala</span></div><button class="settingsBtn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false" title="Settings" onclick="toggleSettings()"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></header>
 <section class="page on" id="page-home">
  <div class="card splitDash"><div class="splitLeft">
   <button class="periodBtn" id="periodBtn" type="button" onclick="toggleCurtain()"><span id="periodBtnLabel">This month</span><svg class="icn" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button>
@@ -194,9 +210,16 @@ nav button.on{color:#fff;background:#38bdf840}
   <p class="muted" id="periodLabel"></p>
   <div class="grid3"><div class="kpi"><div class="l">Income</div><div class="v inc" id="kInc">₹0</div></div><div class="kpi"><div class="l">Expense</div><div class="v exp" id="kExp">₹0</div></div><div class="kpi"><div class="l">Net</div><div class="v net" id="kNet">₹0</div></div></div>
   <div class="grid2" style="margin-top:9px"><div class="kpi"><div class="l">Cash (period)</div><div class="v" id="kCash">₹0</div></div><div class="kpi"><div class="l">Bank (period)</div><div class="v" id="kBank">₹0</div></div></div>
- </div><div class="splitPhoto" aria-hidden="true"></div></div>
- <div class="card"><h2>Income vs Expense</h2><div id="lineChart"></div></div>
- <div class="card"><h2>Recent entries</h2><div id="recent"></div></div>
+ </div></div>
+ <div class="dashBar"><span class="t">DASHBOARD</span><button class="editPill" id="dashEditBtn" type="button" onclick="toggleDashEdit()">✎ Edit</button></div>
+ <div id="dashSections">
+ <div class="dashSec" data-sec="harvest" data-name="Harvest Reminder"><div class="secHead"></div><div id="harvBanner"></div></div>
+ <div class="dashSec" data-sec="rates" data-name="Mandi Rates"><div class="secHead"></div><div class="card"><h2>Mandi Rates</h2><p class="muted" id="homeRatesChecked" style="margin:0 0 4px"></p><div id="homeRates"></div><p class="muted" style="margin:8px 0 0">New / Old adka separate rate • Rates tab-il manual edit-um und</p></div></div>
+ <div class="dashSec" data-sec="chart" data-name="Income vs Expense chart"><div class="secHead"></div><div class="card"><h2>Income vs Expense</h2><div id="lineChart"></div></div></div>
+ <div class="dashSec" data-sec="category" data-name="Category chart"><div class="secHead"></div><div class="card"><h2>Category breakdown</h2><div id="homeCat"></div></div></div>
+ <div class="dashSec" data-sec="recent" data-name="Recent entries"><div class="secHead"></div><div class="card"><h2>Recent entries</h2><div id="recent"></div></div></div>
+ <div class="dashSec" data-sec="budget" data-name="Budget"><div class="secHead"></div><div class="card"><h2 id="homeBudgetTitle">Monthly budget</h2><div id="homeBudget"></div></div></div>
+ </div>
  <button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button>
 </section>
 
@@ -219,7 +242,7 @@ nav button.on{color:#fff;background:#38bdf840}
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:9px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v9 Misty Dark Glass</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v11 Misty Background</p></div>
 </section>
 </div>
 
@@ -291,14 +314,15 @@ var KEY="abdulLatheefFarm.v1";
 var GOOGLE_CLIENT_ID="79823977509-rs1ch1o0stghjrlhf73nnto3s4muk7s4.apps.googleusercontent.com";
 var DRIVE_FILE="abdul-latheef-farm.json";
 function seedRates(){return {
- arecanut:{name:"Arecanut",price:43000,unit:"quintal",market:"Neeleswaram, Kasaragod",date:"2026-12-21",source:"Agmarknet via Live Mandi Rates",note:"Manjeswaram ₹32,600 (21 Dec) • Kasargod ₹40,200 (19 Dec) • Kanjangadu ₹40,000 (17 Dec)",history:[{date:"2026-12-21",price:43000,market:"Neeleswaram"},{date:"2026-12-21",price:32600,market:"Manjeswaram"},{date:"2026-12-19",price:40200,market:"Kasargod"},{date:"2026-12-17",price:40000,market:"Kanjangadu"}]},
+ arecanutNew:{name:"Arecanut New",price:29500,unit:"quintal",market:"Kasaragod (district average)",date:"2026-12-28",source:"Kerala Ecostat — Arecanut Dry New",note:"Adka puthiyathu (dry new)",history:[{date:"2026-12-28",price:29500,market:"Kasaragod"},{date:"2026-12-22",price:30000,market:"Kasaragod"}]},
+ arecanutOld:{name:"Arecanut Old",price:41000,unit:"quintal",market:"Kasaragod (district average)",date:"2026-12-28",source:"Kerala Ecostat — Arecanut Dry Old",note:"Adka pazhayathu (dry old)",history:[{date:"2026-12-28",price:41000,market:"Kasaragod"},{date:"2026-12-22",price:41000,market:"Kasaragod"}]},
  pepper:{name:"Black Pepper",price:73250,unit:"quintal",market:"Manjeswaram, Kasaragod",date:"2026-12-21",source:"Agmarknet via Live Mandi Rates",note:"Kanjangadu ₹70,500 (17 Dec)",history:[{date:"2026-12-21",price:73250,market:"Manjeswaram"},{date:"2026-12-17",price:70500,market:"Kanjangadu"}]},
  coconut:{name:"Coconut",price:5500,unit:"quintal",market:"Neeleswaram, Kasaragod",date:"2026-12-21",source:"Agmarknet via Live Mandi Rates",note:"₹55/kg",history:[{date:"2026-12-21",price:5500,market:"Neeleswaram"}]},
  cocoa:{name:"Cocoa",price:14600,unit:"quintal",market:"Kerala",date:"2026-12-21",source:"Agmarknet (Kerala)",note:"₹146/kg",history:[{date:"2026-12-21",price:14600,market:"Kerala"}]}
 };}
 var DEFAULTS={entries:[],cats:{income:["Arecanut","Pepper","Coconut","Cocoa","Banana","Other"],expense:["Labour","Fertiliser","Pesticide","Irrigation","Transport","Harvesting","Maintenance","Other"]},budgets:{},harvest:[],subcats:[],rates:seedRates(),settings:{accent:"green",pinHash:"",faceIdCred:"",lastBackup:""}};
 var state=load();
-function normState(s){s=s||{};s.cats=s.cats&&s.cats.income&&s.cats.expense?s.cats:JSON.parse(JSON.stringify(DEFAULTS.cats));s.budgets=s.budgets||{};s.rates=s.rates||seedRates();s.settings=Object.assign({},DEFAULTS.settings,s.settings||{});s.entries=Array.isArray(s.entries)?s.entries:[];s.harvest=Array.isArray(s.harvest)?s.harvest:[];s.subcats=Array.isArray(s.subcats)?s.subcats:[];return s}
+function normState(s){s=s||{};s.cats=s.cats&&s.cats.income&&s.cats.expense?s.cats:JSON.parse(JSON.stringify(DEFAULTS.cats));s.budgets=s.budgets||{};s.rates=s.rates||seedRates();var _seed=seedRates();["arecanutNew","arecanutOld","coconut","pepper","cocoa"].forEach(function(k){if(!s.rates[k])s.rates[k]=_seed[k]});if(s.rates.arecanut)delete s.rates.arecanut;s.settings=Object.assign({},DEFAULTS.settings,s.settings||{});s.entries=Array.isArray(s.entries)?s.entries:[];s.harvest=Array.isArray(s.harvest)?s.harvest:[];s.subcats=Array.isArray(s.subcats)?s.subcats:[];return s}
 function hasData(s){return !!(s&&((s.entries&&s.entries.length)||(s.harvest&&s.harvest.length)))}
 function load(){var raw=localStorage.getItem(KEY);try{var s=JSON.parse(raw||"null");if(!s)return JSON.parse(JSON.stringify(DEFAULTS));return normState(s);}catch(e){try{if(raw)localStorage.setItem(KEY+".corruptBackup",raw);var g=JSON.parse(localStorage.getItem(KEY+".lastGood")||"null");if(g&&hasData(g))return normState(g);}catch(e2){}return JSON.parse(JSON.stringify(DEFAULTS));}}
 function save(){try{var cur=JSON.parse(localStorage.getItem(KEY)||"null");if(hasData(cur)&&!hasData(state)){console.warn("Empty overwrite blocked");return}}catch(e){}
@@ -376,18 +400,19 @@ function catBars(list){function section(type,label){var map={};list.filter(funct
 var _tickerHash="";
 function isManualRate(r){return !!(r&&(r.manual||/manual/i.test(r.source||"")))}
 function checkedLabel(){var t=state.rateMeta&&state.rateMeta.lastChecked;return t?new Date(t).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"}):"—"}
-function renderTicker(){var items=Object.keys(state.rates).map(function(k){var r=state.rates[k];
- return '<span class="tickItem">'+esc(r.name.toUpperCase())+' <b>'+fmt(r.price)+'/'+esc(r.unit)+'</b> <span>'+(isManualRate(r)?"MANUAL • ":"")+esc(r.market)+' • '+fmtDate(r.date)+'</span></span>'}).join('<span style="color:var(--gold)">●</span>');
- var group='<div class="tickerGroup">'+items+'<span style="color:var(--gold)">●</span>'+items+'<span style="color:var(--gold)">●</span>'+items+'<span style="color:var(--gold)">●</span></div>';
- var html=group+group.replace('class="tickerGroup"','class="tickerGroup" aria-hidden="true"');
- if(html!==_tickerHash){_tickerHash=html;$("tickerTrack").innerHTML=html}
- var lab=$("tickerLabel");if(lab)lab.innerHTML='<span class="liveDot"></span>MANDI RATES • CHECKS 4x DAILY • CHECKED '+checkedLabel();}
+var RATE_ORDER=["arecanutNew","arecanutOld","coconut","pepper","cocoa"];
+var RATE_COL={arecanutNew:"#38bdf8",arecanutOld:"#f59e0b",coconut:"#22c55e",pepper:"#f87171",cocoa:"#a78bfa"};
+function rateKeys(){var ks=RATE_ORDER.filter(function(k){return state.rates[k]});Object.keys(state.rates).forEach(function(k){if(ks.indexOf(k)<0)ks.push(k)});return ks}
+function rateChg(r){var h=(r.history||[]).filter(function(x){return x.date<r.date||+x.price!==+r.price});if(!h.length)return '<span class="chg">—</span>';var p=+h[0].price;if(!p||p===+r.price)return '<span class="chg">0%</span>';var pc=(r.price-p)/p*100;return '<span class="chg '+(pc>0?"up":"dn")+'">'+(pc>0?"▲ +":"▼ ")+pc.toFixed(1)+'%</span>'}
+function rateRowHtml(k,detail){var r=state.rates[k];var sub=(isManualRate(r)?"MANUAL • ":"")+esc(r.market)+" • "+fmtDate(r.date);
+ return '<div class="rateRow" style="border-left-color:'+(RATE_COL[k]||"var(--accent)")+'">'+catTile(r.name.replace(/ (New|Old)$/,"").replace("Black ",""))+'<div class="rm"><b>'+esc(r.name)+'</b><div class="muted">'+sub+'</div>'+(detail&&r.note?'<div class="muted">'+esc(r.note)+'</div>':"")+'</div><div class="rp"><b>'+fmt(r.price)+'</b><div class="muted">per '+esc(r.unit)+'</div>'+rateChg(r)+'</div></div>'}
+function renderTicker(){var hr=$("homeRates");if(hr)hr.innerHTML=rateKeys().map(function(k){return rateRowHtml(k,false)}).join("");
+ var hc=$("homeRatesChecked");if(hc)hc.textContent="Checked "+checkedLabel()+" • checks 4x daily • date shown per rate";}
 function renderRates(){var rc=$("ratesChecked");if(rc)rc.textContent="Last checked: "+checkedLabel()+" • checks 4x daily";
- $("ratesList").innerHTML=Object.keys(state.rates).map(function(k){var r=state.rates[k];
- var hist=(r.history||[]).slice(0,6).map(function(h){return '<div class="muted">'+fmtDate(h.date)+' • '+esc(h.market||"")+' • <b style="color:var(--text)">'+fmt(h.price)+'</b></div>'}).join("");
- var mandi=(isManualRate(r)&&r.latestMandi)?'<p class="muted">Latest mandi: <b style="color:var(--text)">'+fmt(r.latestMandi.price)+'/'+esc(r.latestMandi.unit||"quintal")+'</b> • '+esc(r.latestMandi.market)+' • '+fmtDate(r.latestMandi.date)+' (your manual rate above is used)</p>':'';
- return '<div class="rateCard"><div style="display:flex;justify-content:space-between;gap:10px"><div><b style="font-size:19px">'+esc(r.name)+(isManualRate(r)?' <span style="color:var(--gold);font-size:12px">MANUAL</span>':'')+'</b><div class="muted">'+esc(r.market)+' • '+fmtDate(r.date)+'</div><div class="muted">'+esc(r.source)+'</div></div><div style="text-align:right"><div class="ratePrice">'+fmt(r.price)+'</div><div class="muted">per '+esc(r.unit)+'</div></div></div>'
- +(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+mandi+hist+'<button class="btn2" style="width:100%;margin-top:10px" onclick="openRate(\''+k+'\')">Update rate manually</button></div>'}).join("");}
+ $("ratesList").innerHTML=rateKeys().map(function(k){var r=state.rates[k];
+ var hist=(r.history||[]).slice(0,4).map(function(h){return '<div class="muted" style="padding-left:14px">'+fmtDate(h.date)+' • '+esc(h.market||"")+' • <b style="color:var(--text)">'+fmt(h.price)+'</b></div>'}).join("");
+ var mandi=(isManualRate(r)&&r.latestMandi)?'<p class="muted">Latest source rate: <b style="color:var(--text)">'+fmt(r.latestMandi.price)+'/'+esc(r.latestMandi.unit||"quintal")+'</b> • '+esc(r.latestMandi.market)+' • '+fmtDate(r.latestMandi.date)+' (your manual rate above is used)</p>':'';
+ return rateRowHtml(k,true)+'<div class="muted" style="padding-left:14px">'+esc(r.source)+'</div>'+mandi+hist+'<button class="btn2" style="width:calc(100% - 14px);margin:8px 0 12px 14px" onclick="openRate(\''+k+'\')">Update '+esc(r.name)+' manually</button>'}).join("");}
 /* Live rate check: fetch rates.json (same origin) now + every 15 min.
    Mandi reports are daily; this picks up a newer report within 15 min
    of it being published to rates.json. Manual rates always win. */
@@ -399,7 +424,7 @@ async function checkRates(){if(_ratesBusy)return;_ratesBusy=true;
   if(!Array.isArray(crops))crops=Object.keys(crops).map(function(k){var c=crops[k];c.key=c.key||k;return c});
   var changed=false;
   crops.forEach(function(c){if(!c||!c.key||!(+c.price>0)||!c.date)return;
-   var r=state.rates[c.key];if(!r)return;
+   var r=state.rates[c.key];if(!r){state.rates[c.key]={name:c.name||c.key,price:0,unit:c.unit||"quintal",market:"",date:"0000-01-01",source:"",note:"",history:[]};r=state.rates[c.key]}
    if(isManualRate(r)){r.latestMandi={price:+c.price,unit:c.unit||"quintal",market:c.market||"",date:c.date};changed=true;return}
    if(c.date>r.date||(c.date===r.date&&+c.price!==+r.price&&data.updatedAt&&(!state.rateMeta||!state.rateMeta.ratesUpdatedAt||data.updatedAt>state.rateMeta.ratesUpdatedAt))){
     r.history=r.history||[];
@@ -423,9 +448,9 @@ function render(){renderTicker();var list=periodEntries(),t=totals(list),r=perio
  document.querySelectorAll("#periodBar button.opt").forEach(function(b){var on=b.dataset.p===period;b.classList.toggle("on",on);var c=b.querySelector(".chk");if(c)c.textContent=on?"✓":""});
  $("ledgerPeriod").textContent=r.label;$("analystPeriod").textContent=r.label;
  $("kInc").textContent=fmt(t.inc);$("kExp").textContent=fmt(t.exp);$("kNet").textContent=fmt(t.net);$("kCash").textContent=fmt(t.cash);$("kBank").textContent=fmt(t.bank);
- $("lineChart").innerHTML=lineChart(list);$("catBars").innerHTML=catBars(list);
+ $("lineChart").innerHTML=lineChart(list);$("catBars").innerHTML=catBars(list);var _hc=$("homeCat");if(_hc)_hc.innerHTML=catBars(list);
  var mk=budgetMonth();$("budgetTitle").textContent="Monthly budget • "+new Date(mk+"-01T00:00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"});
- $("budgetAnalyst").innerHTML=budgetHtml(true);
+ $("budgetAnalyst").innerHTML=budgetHtml(true);var _hb=$("homeBudget");if(_hb)_hb.innerHTML=budgetHtml(false);var _hbt=$("homeBudgetTitle");if(_hbt)_hbt.textContent=$("budgetTitle").textContent;
  $("recent").innerHTML=list.slice(0,6).map(entryHtml).join("")||'<p class="muted">No entries yet. Tap + to add first entry.</p>';
  var q=($("search").value||"").toLowerCase();
  var ll=list.filter(function(e){if(ledgerType!=="all"&&e.type!==ledgerType)return false;
@@ -730,7 +755,29 @@ function driveConnect(){grace();
  driveDisarmGesture();driveRequestToken(false).then(function(ok){if(ok){driveGestureFailed=false;driveConnectFlow()}else{driveGestureFailed=driveWasConnected();driveBtnLabel();driveStatus(driveWasConnected()?"Google sign-in was cancelled — tap Reconnect Google Drive to try again.":"Google sign-in was cancelled — tap Connect Google Drive to try again.");}});}function driveSyncNow(){if(driveTokenFresh())driveUpload();else if(driveWasConnected())driveReconnectNow();else driveConnect()}
 function driveDisconnect(){driveToken="";driveTokenExp=0;driveGestureBusy=false;driveGestureFailed=false;driveDisarmGesture();driveClearStoredToken();localStorage.setItem(KEY+".driveConnected","0");localStorage.removeItem(KEY+".driveEmail");try{state.settings.driveConnected=false;state.settings.driveEmail="";localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}driveStatus("Disconnected. Drive copy stays in your Google account.");driveBtnLabel();toast("Drive disconnected")}
 /* init */
-buildPad();render();checkRates();lockApp();if(!state.settings.pinHash||hubSessionUnlocked())showSplash();
+
+/* Dashboard edit: rearrange + hide/show sections, order saved */
+var DASH_SECS=["harvest","rates","chart","category","recent","budget"];
+function dashOrder(){var o=(state.settings&&state.settings.dashOrder)||[];var out=o.filter(function(k){return DASH_SECS.indexOf(k)>=0});DASH_SECS.forEach(function(k){if(out.indexOf(k)<0)out.push(k)});return out}
+function applyDash(){var wrap=$("dashSections");if(!wrap)return;var hidden=(state.settings&&state.settings.dashHidden)||[];
+ dashOrder().forEach(function(k){var el=wrap.querySelector('[data-sec="'+k+'"]');if(!el)return;wrap.appendChild(el);
+  el.classList.toggle("secHidden",hidden.indexOf(k)>=0);
+  var head=el.querySelector(".secHead");var isH=hidden.indexOf(k)>=0;
+  head.innerHTML='<span class="grip" data-grip="'+k+'" title="Drag to move">≡</span><span class="nm">'+esc(el.dataset.name)+'</span>'
+   +'<button type="button" onclick="dashMove(\''+k+'\',-1)" aria-label="Move up">↑</button><button type="button" onclick="dashMove(\''+k+'\',1)" aria-label="Move down">↓</button>'
+   +'<button type="button" onclick="dashToggleHide(\''+k+'\')">'+(isH?"Show":"Hide")+'</button>';});
+ bindDashDrag();}
+function saveDash(order,hidden){state.settings.dashOrder=order;state.settings.dashHidden=hidden;save();applyDash()}
+function dashMove(k,dir){var o=dashOrder(),i=o.indexOf(k),j=i+dir;if(j<0||j>=o.length)return;o.splice(i,1);o.splice(j,0,k);saveDash(o,(state.settings.dashHidden)||[])}
+function dashToggleHide(k){var h=((state.settings.dashHidden)||[]).slice();var i=h.indexOf(k);if(i>=0)h.splice(i,1);else h.push(k);saveDash(dashOrder(),h)}
+function toggleDashEdit(){var on=document.body.classList.toggle("dashEdit");$("dashEditBtn").textContent=on?"✓ Done":"✎ Edit";if(on)applyDash()}
+function bindDashDrag(){document.querySelectorAll("[data-grip]").forEach(function(g){g.onpointerdown=function(ev){ev.preventDefault();var sec=g.closest(".dashSec"),wrap=$("dashSections");sec.classList.add("dragging");g.setPointerCapture(ev.pointerId);
+ g.onpointermove=function(e2){var el=document.elementFromPoint(e2.clientX,e2.clientY);var over=el&&el.closest?el.closest(".dashSec"):null;if(!over||over===sec||over.parentNode!==wrap)return;
+  var r=over.getBoundingClientRect();if(e2.clientY<r.top+r.height/2)wrap.insertBefore(sec,over);else wrap.insertBefore(sec,over.nextSibling)};
+ g.onpointerup=g.onpointercancel=function(){g.onpointermove=null;sec.classList.remove("dragging");
+  var order=Array.prototype.map.call(wrap.querySelectorAll(".dashSec"),function(el){return el.dataset.sec});
+  saveDash(order,(state.settings.dashHidden)||[])};}})}
+applyDash();buildPad();render();checkRates();lockApp();if(!state.settings.pinHash||hubSessionUnlocked())showSplash();
 driveBtnLabel();if(driveWasConnected()){driveArmGesture();driveSilentReconnect();}else if(driveToken)driveStatus("Connected to Google Drive — changes sync automatically.");
 
 var harvEditId=null;
