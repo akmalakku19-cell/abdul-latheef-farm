@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:11 MISTY BACKGROUND ONLY -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:12 CLEAN TOP DARK GLASS -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -11,23 +11,20 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;overflow-x:clip}
-:root{--bg:#0f172a;--card:#0f172ab8;--line:#ffffff2e;--text:#f1f5f9;--muted:#b8c7da;--accent:#0284c7;--accent2:#7dd3fc;--sky:#38bdf8;--slate:#e2e8f0;--gold:#fbbf24;--red:#f87171;--green:#4ade80;--amberBg:#451a03b8;--amberLine:#f59e0b66}
-body{background:linear-gradient(180deg,#0f172a99,#0f172ad9),url(farm-mist.jpg) center/cover fixed #0f172a;color:var(--text);font-family:Barlow,system-ui,sans-serif;font-size:13.5px;padding-bottom:104px}
+:root{--bg:#0f172a;--card:#0f172a8c;--line:#ffffff2e;--text:#f1f5f9;--muted:#b8c7da;--accent:#0284c7;--accent2:#7dd3fc;--sky:#38bdf8;--slate:#e2e8f0;--gold:#fbbf24;--red:#f87171;--green:#4ade80;--amberBg:#451a03b8;--amberLine:#f59e0b66}
+body{background:linear-gradient(180deg,#0f172a59,#0f172aa6),url(farm-mist.jpg) center/cover fixed #0f172a;color:var(--text);font-family:Barlow,system-ui,sans-serif;font-size:13.5px;padding-bottom:104px}
 button{font-family:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px}
 svg.icn{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.hero{position:relative;margin:0 -14px;background:linear-gradient(180deg,#0f172ab8,#0f172a8c);backdrop-filter:blur(10px);color:#fff;overflow:hidden}
-.heroMain{padding:16px 62px 16px 18px;min-width:0}
-.heroTop{display:flex;align-items:center;gap:10px}
-.heroLogo{width:46px;height:46px;border-radius:13px;object-fit:cover;flex:0 0 auto}
-.heroTitle{min-width:0}.sub{color:var(--sky);font-weight:800;letter-spacing:2px;font-size:10.5px;text-transform:uppercase;white-space:nowrap}
-h1{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:clamp(19px,6vw,24px);letter-spacing:.5px;margin:1px 0 0;line-height:1;white-space:nowrap}
-.heroSub{margin-top:9px;font-size:12.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.loc{display:inline-flex;align-items:center;gap:5px;margin-top:9px;background:#ffffff1f;border:1px solid #ffffff33;padding:5px 10px;border-radius:999px;font-size:12px}
-.loc svg{width:13px;height:13px}
-
-.settingsBtn{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff55;background:#0f172a66;color:#fff;display:grid;place-items:center;backdrop-filter:blur(4px)}
-.settingsBtn.on{background:var(--accent)}
+.topBar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 2px 6px}
+.greet{min-width:0;text-shadow:0 1px 10px #0f172ad9}
+.greet b{display:block;font-size:19px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.greet span{display:block;color:#c8d8ea;font-size:12.5px;margin-top:2px}
+.topBtns{display:flex;gap:8px;flex:0 0 auto}
+.glassBtn{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff59;background:#0f172a73;color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px)}
+.glassBtn.on{background:var(--accent)}
+.glassBtn svg{width:18px;height:18px}
+.harvBadge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:99px;background:#ef4444;color:#fff;font-size:10.5px;font-weight:800;display:none;place-items:center;padding:0 4px;border:1.5px solid #0f172a}
 .ticker{margin:12px 0 10px;background:#0f172ab8;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .tickerLabel{font-size:10.5px;letter-spacing:1.2px;color:var(--accent2);padding:7px 12px 0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .liveDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
@@ -41,7 +38,7 @@ h1{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:clamp(19px,6vw,24p
 .card h2{margin:0 0 9px;font-size:15.5px;display:flex;align-items:center;gap:8px}
 .card h2 svg{color:var(--accent)}
 .muted{color:var(--muted);font-size:12.5px;line-height:1.45}
-.splitDash{padding:0;overflow:hidden;background:#0f172acc;color:#fff;border:0}
+.splitDash{padding:0;overflow:hidden;background:#0f172a8c;backdrop-filter:blur(16px);color:#fff;border:0}
 .splitLeft{padding:13px;min-width:0}
 .periodBtn{display:inline-flex;align-items:center;gap:6px;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;min-height:38px}
 .periodBtn svg{width:14px;height:14px;transition:transform .22s}
@@ -73,7 +70,7 @@ a{color:var(--accent2)}
 .entryActions{position:absolute;inset:0 0 0 auto;display:flex;gap:6px;align-items:center;padding-right:8px}
 .entryActions button{border:0;border-radius:999px;padding:8px 13px;font-weight:800;font-size:12.5px;min-height:36px}
 .entryActions .eEdit{background:#0c4a6e;color:var(--accent2)}.entryActions .eDel{background:var(--red);color:#fff}
-.entry{position:relative;display:flex;gap:10px;align-items:center;background:#1e293bd9;border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:13px;padding:9px 11px;touch-action:pan-y;transition:transform .18s}
+.entry{position:relative;display:flex;gap:10px;align-items:center;background:#1e293bb3;backdrop-filter:blur(12px);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:13px;padding:9px 11px;touch-action:pan-y;transition:transform .18s}
 .entry.income{border-left-color:var(--green)}.entry.expense{border-left-color:#f59e0b}
 .catTile{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:0 0 auto}
 .catTile svg{width:19px;height:19px}
@@ -89,7 +86,7 @@ a{color:var(--accent2)}
 .rateCard{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#ffffff12}
 .ratePrice{font-size:20px;font-weight:800;color:var(--accent2)}
 .manualTag{color:var(--gold);font-size:11px;font-weight:800}
-nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:532px;margin:auto;background:#0f172ad9;backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px #3341552b;display:grid;grid-template-columns:1fr 1fr 56px 1fr 1fr;align-items:center;padding:6px;z-index:60}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:532px;margin:auto;background:#0f172ab3;backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px #3341552b;display:grid;grid-template-columns:1fr 1fr 56px 1fr 1fr;align-items:center;padding:6px;z-index:60}
 nav button{background:none;border:0;color:var(--muted);font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:999px;min-height:44px;justify-content:center}
 nav button .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
 nav button.on{color:#fff;background:#38bdf840}
@@ -129,11 +126,11 @@ nav button.on{color:#fff;background:#38bdf840}
 .unitPills button.on{background:#38bdf8;color:#082f49}
 .harvBanner{display:flex;align-items:center;gap:9px;background:var(--amberBg);backdrop-filter:blur(12px);border:1px solid var(--amberLine);color:#fde68a;border-radius:14px;padding:11px 13px;margin:0 0 10px;font-weight:700;cursor:pointer}
 .harvBanner svg{color:var(--gold)}
-.harvSmall{display:flex;align-items:center;gap:9px;background:#0f172ab8;backdrop-filter:blur(14px);border:1px solid var(--line);color:var(--slate);border-radius:14px;padding:10px 13px;margin:0 0 10px;font-weight:700;cursor:pointer;width:100%;text-align:left;font-size:13.5px}
-.harvSmall svg{color:var(--accent)}
-.harvestHero{margin:0 -14px;background:linear-gradient(180deg,#0f172a99,#0f172acc);backdrop-filter:blur(10px);color:#fff;padding:16px 18px 34px}
+.harvSmall{display:flex;align-items:center;gap:9px;background:#14532d59;backdrop-filter:blur(14px);border:1px solid #4ade8055;color:#f0fdf4;border-radius:14px;padding:10px 13px;margin:0 0 10px;font-weight:700;cursor:pointer;width:100%;text-align:left;font-size:13.5px}
+.harvSmall svg{color:#4ade80}
+.harvestHero{margin:10px 0 0;background:#0f172a8c;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;color:#fff;padding:13px}
 .harvestHero h2{margin:0;font-size:19px;display:flex;gap:8px;align-items:center}
-.harvCard{background:#0f172ab8;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:15px;padding:12px;margin:9px 0}
+.harvCard{background:#0f172a8c;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:15px;padding:12px;margin:9px 0}
 .harvTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .harvName{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}
 .duePill{background:#38bdf833;color:var(--accent2);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;white-space:nowrap}
@@ -186,10 +183,10 @@ nav button.on{color:#fff;background:#38bdf840}
 .chg{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:#ffffff14;color:var(--muted)}
 .chg.up{background:#22c55e26;color:#4ade80}.chg.dn{background:#ef444426;color:#f87171}
 .dashBar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}
-.dashBar .t{font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.6px}
+.dashBar .t{font-weight:800;font-size:13px;color:#dbe7f3;letter-spacing:.6px;text-shadow:0 1px 8px #0f172acc}
 .editPill{background:#ffffff14;border:1px solid var(--line);color:var(--text);border-radius:99px;padding:6px 14px;font-weight:800;font-size:12.5px;cursor:pointer}
 .dashSec{position:relative}
-.secHead{display:none;align-items:center;gap:8px;background:#0f172ad9;border:1px dashed #38bdf866;border-radius:12px;padding:7px 10px;margin:0 0 8px;font-weight:800;font-size:12.5px}
+.secHead{display:none;align-items:center;gap:8px;background:#0f172ab3;backdrop-filter:blur(12px);border:1px dashed #38bdf866;border-radius:12px;padding:7px 10px;margin:0 0 8px;font-weight:800;font-size:12.5px}
 body.dashEdit .secHead{display:flex}
 .secHead .grip{cursor:grab;touch-action:none;color:var(--accent2);font-size:16px;padding:2px 6px}
 .secHead .nm{flex:1}
@@ -199,7 +196,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 .dashSec.dragging{opacity:.6;outline:2px dashed var(--accent);border-radius:16px}
 </style></head><body>
 <div class="wrap">
-<header class="hero"><div class="heroMain"><div class="heroTop"><img class="heroLogo" src="farm-logo.jpg" alt="Abdul Latheef Farm logo"><div class="heroTitle"><div class="sub">Abdul Latheef</div><h1>FARM LEDGER</h1></div></div><div class="heroSub">Income • Expense • Rates • Budget</div><span class="loc"><svg class="icn" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Kasaragod, Kerala</span></div><button class="settingsBtn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false" title="Settings" onclick="toggleSettings()"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></header>
+<header class="topBar"><div class="greet"><b id="greetText">Good morning, Abdul</b><span id="greetDate"></span></div><div class="topBtns"><button class="glassBtn" type="button" aria-label="Harvest Reminder" title="Harvest Reminder" onclick="showPage('harvest')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="harvBadge" id="harvBadge"></span></button><button class="glassBtn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false" title="Settings" onclick="toggleSettings()"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div></header>
 <section class="page on" id="page-home">
  <div class="card splitDash"><div class="splitLeft">
   <button class="periodBtn" id="periodBtn" type="button" onclick="toggleCurtain()"><span id="periodBtnLabel">This month</span><svg class="icn" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button>
@@ -242,7 +239,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:9px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v11 Misty Background</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v12 Clean Glass</p></div>
 </section>
 </div>
 
@@ -784,7 +781,7 @@ var harvEditId=null;
 function harvNext(h){var d=new Date(h.lastPicked+"T00:00:00");d.setDate(d.getDate()+(+h.cycleDays||0));return d}
 function harvDays(h){var n=new Date();n.setHours(0,0,0,0);return Math.round((harvNext(h)-n)/86400000)}
 function harvDue(){return (state.harvest||[]).filter(function(h){return harvDays(h)<=(+h.remindDays||10)})}
-function renderHarvest(){var b=$("harvBanner");if(b){var due=harvDue();
+function renderHarvest(){var b=$("harvBanner");var due=harvDue();var bd=$("harvBadge");if(bd){bd.textContent=due.length;bd.style.display=due.length?"grid":"none"}if(b){
  b.innerHTML=due.length?'<div class="harvBanner" onclick="showPage(\'harvest\')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span>'+due.map(function(h){var d=harvDays(h);return esc(h.crop)+(d<0?" overdue "+(-d)+"d":d===0?" today":" "+d+" days-il")}).join(" • ")+' — parikkanam</span></div>'
  :'<button type="button" class="harvSmall" onclick="showPage(\'harvest\')"><svg class="icn" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-14 15"/><path d="M5 19c3-6 7-9.5 11-11.5"/></svg>Harvest Reminder — picking dates set cheyyu</button>'}
 var el=$("harvList");if(!el)return;var list=(state.harvest||[]).slice().sort(function(a,b){return harvDays(a)-harvDays(b)});
@@ -796,6 +793,8 @@ function saveHarvest(){var crop=$("hCrop").value.trim(),last=$("hLast").value,cy
 function deleteHarvest(){if(!confirm("Delete this reminder?"))return;state.harvest=state.harvest.filter(function(x){return x.id!==harvEditId});save();closeHarvest();renderHarvest()}
 function pickedToday(id){var h=state.harvest.find(function(x){return x.id===id});if(!h)return;h.lastPicked=todayStr();save();renderHarvest();toast(h.crop+" picked ✓ Next: "+fmtDate((function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})(harvNext(h))))}
 
+function setGreeting(){var n=new Date(),h=n.getHours();var g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";var gt=$("greetText");if(gt)gt.textContent=g+", Abdul";var gd=$("greetDate");if(gd)gd.textContent=n.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}
+setGreeting();
 var _render=render;render=function(){_render();renderHarvest()};renderHarvest();
 document.querySelectorAll(".sheetWrap").forEach(function(w){w.addEventListener("click",function(e){if(e.target===w)w.classList.remove("on")})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.querySelectorAll(".sheetWrap.on").forEach(function(w){w.classList.remove("on")});closePop();toggleCurtain(false);closeEntryRows()}});
