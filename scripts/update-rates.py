@@ -43,7 +43,6 @@ PRIORITY = {market: i for i, (market, _url, _only) in enumerate(MARKETS)}
 
 # crop key -> (display name, commodity name patterns in the table, sane ₹/quintal range)
 CROPS = {
-    "arecanut": ("Arecanut", [r"Arecanut(?:\(Betelnut/Supari\))?"], (5000, 200000)),
     "pepper": ("Black Pepper", [r"Black pepper", r"Pepper garbled"], (10000, 250000)),
     "coconut": ("Coconut", [r"Coconut(?!\s*(?:Oil|Seed))"], (500, 30000)),
     "cocoa": ("Cocoa", [r"Cocoa"], (2000, 100000)),
@@ -99,11 +98,48 @@ def parse_market(market, url, only=None):
     return found
 
 
+ECOSTAT_URL = "https://ecostat.kerala.gov.in/data-subset/533"
+
+def parse_ecostat():
+    """Kasaragod Arecanut Dry New / Dry Old (district average, Rs/quintal)
+    from Kerala Ecostat. Verified 29 Dec 2026: 28/12/2026 New 29,500,
+    Old 41,000. Returns {} on any failure; never invents a price."""
+    text = fetch_text(ECOSTAT_URL)
+    found = {}
+    for key, name, label in [
+        ("arecanutNew", "Arecanut New", "Arecanut Dry New"),
+        ("arecanutOld", "Arecanut Old", "Arecanut Dry Old"),
+    ]:
+        m = re.search(r"(\d{2})/(\d{2})/(\d{4})\s+Kasaragod\s+" + re.escape(label) +
+                      r"\s*\(Quintal\)\s+([\d,]+)", text)
+        if not m:
+            print(f"  Ecostat: {label} Kasaragod row not found, keeping previous")
+            continue
+        price = int(m.group(4).replace(",", ""))
+        if not (5000 <= price <= 200000):
+            print(f"  Ecostat: {label} {price} outside sane range, ignoring")
+            continue
+        found[key] = {
+            "key": key, "name": name, "price": price, "unit": "quintal",
+            "market": "Kasaragod (district average)",
+            "date": f"{m.group(3)}-{m.group(2)}-{m.group(1)}",
+            "source": f"Kerala Ecostat — {label}",
+            "note": "Adka puthiyathu (dry new)" if key == "arecanutNew" else "Adka pazhayathu (dry old)",
+        }
+    if found:
+        print(f"  Ecostat: {sorted(found)} {found[next(iter(found))]['date']}")
+    return found
+
+
 def main():
     data = json.loads(RATES_FILE.read_text(encoding="utf-8"))
     existing = {c["key"]: c for c in data.get("crops", [])}
 
     candidates = {}
+    try:
+        candidates.update(parse_ecostat())
+    except Exception as exc:
+        print(f"  Ecostat: fetch/parse failed ({exc}), keeping previous")
     for market, url, only in MARKETS:
         try:
             for key, cand in parse_market(market, url, only).items():
@@ -136,14 +172,14 @@ def main():
             print(f"  {key}: candidate {cand['date']} ({cand['market']}) not newer/better than stored "
                   f"{old.get('date')} ({old.get('market')}), keeping stored ₹{old.get('price')}")
 
-    order = ["arecanut", "pepper", "coconut", "cocoa"]
+    order = ["arecanutNew", "arecanutOld", "coconut", "pepper", "cocoa"]
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data["crops"] = [existing[k] for k in order if k in existing]
     data["checkedAt"] = now
-    data["source"] = ("Agmarknet mandi rates (Kasaragod first; Kerala fallback "
-                      "for pepper/cocoa). Checked 4x daily; mandi reports are "
-                      "daily and markets do not report every day, so each "
-                      "crop shows its own report date.")
+    data["source"] = ("Arecanut New/Old: Kerala Ecostat Kasaragod district average. "
+                      "Coconut/pepper/cocoa: Agmarknet mandi rates (Kasaragod first; "
+                      "Kerala fallback). Checked 4x daily; each rate shows its own "
+                      "report date. Never invented.")
     if changed:
         data["updatedAt"] = now
     RATES_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
