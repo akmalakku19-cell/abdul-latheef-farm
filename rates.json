@@ -1,25 +1,25 @@
 {
-  "checkedAt": "2026-12-29T08:54:54Z",
+  "checkedAt": "2026-12-29T18:24:08Z",
   "crops": [
     {
-      "date": "2026-12-28",
       "key": "arecanutNew",
-      "market": "Kasaragod (district average)",
       "name": "Arecanut New",
-      "note": "Adka puthiyathu (dry new)",
       "price": 29500,
+      "unit": "quintal",
+      "market": "Kasaragod (district average)",
+      "date": "2026-12-29",
       "source": "Kerala Ecostat — Arecanut Dry New",
-      "unit": "quintal"
+      "note": "Adka puthiyathu (dry new)"
     },
     {
-      "date": "2026-12-28",
       "key": "arecanutOld",
-      "market": "Kasaragod (district average)",
       "name": "Arecanut Old",
-      "note": "Adka pazhayathu (dry old)",
       "price": 41000,
+      "unit": "quintal",
+      "market": "Kasaragod (district average)",
+      "date": "2026-12-29",
       "source": "Kerala Ecostat — Arecanut Dry Old",
-      "unit": "quintal"
+      "note": "Adka pazhayathu (dry old)"
     },
     {
       "key": "coconut",
@@ -37,7 +37,7 @@
       "price": 70000,
       "unit": "quintal",
       "market": "Kannur, Kerala",
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "source": "Agmarknet via farmer.in",
       "note": ""
     },
@@ -53,5 +53,5 @@
     }
   ],
   "source": "Arecanut New/Old: Kerala Ecostat Kasaragod district average. Coconut/pepper/cocoa: Agmarknet mandi rates (Kasaragod first; Kerala fallback). Checked 4x daily; each rate shows its own report date. Never invented.",
-  "updatedAt": "2026-12-29T08:54:54Z"
+  "updatedAt": "2026-12-29T18:24:08Z"
 }
