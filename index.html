@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:16 GOLD HARVEST LOGO -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:18 STOCKS AUTO OLD -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -211,12 +211,59 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 .splitBar{margin-top:9px}.splitTrack{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#ffffff26}.splitTrack i{display:block;height:100%}.splitTrack .sc{background:var(--green)}.splitTrack .sb{background:var(--sky)}
 .splitLab{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11.5px;font-weight:700;margin-top:5px}
 .qtyNote{color:var(--accent2);font-weight:700;margin:7px 0 0}.subPer{line-height:1.45}
+
+/* Stocks */
+.stocksBtn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f59e0b,#b45309);border:1px solid #fbbf2466;color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;min-height:38px;box-shadow:0 6px 16px #b4530955}
+.stocksBtn svg{width:16px;height:16px}
+.kpiTopRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stocksHead{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+.stocksHead h2{margin:0;font-size:20px;flex:1;min-width:0}
+.addStockBtn{flex:0 0 auto;background:linear-gradient(135deg,var(--sky),var(--accent));border:0;color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;font-size:13.5px;min-height:40px}
+.stockPages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px;scroll-padding:0 14px}
+.stockPages::-webkit-scrollbar{display:none}
+.stockPage{flex:0 0 calc(100% - 18px);scroll-snap-align:start;padding-right:10px;min-width:0}
+.stockKpi{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 10px 28px #00000040;min-height:196px}
+.stockKpiHead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:14.5px}
+.stockKpiHead .pg{color:var(--sky);font-size:12.5px}
+.stockKpiBody{display:flex;gap:14px;align-items:center;margin-top:12px}
+.donut{width:116px;height:116px;flex:0 0 116px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff2e}
+.donutIn{width:74px;height:74px;border-radius:50%;background:#0f172ad9;display:grid;place-items:center;text-align:center;padding:4px}
+.donutIn b{display:block;font-size:12.5px;line-height:1.15}
+.donutIn span{display:block;color:var(--muted);font-size:10.5px;margin-top:2px;line-height:1.2}
+.stockLegend{flex:1;min-width:0;display:grid;gap:9px}
+.stockLeg{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.stockLeg i{width:11px;height:11px;border-radius:50%;flex:0 0 11px;margin-top:3px}
+.stockLeg b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stockLeg span{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ageBox{border:1px solid var(--line);border-left:4px solid var(--sky);background:#ffffff10;border-radius:12px;padding:8px 10px;min-width:0}
+.agePill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;color:#082f49}
+.ageBox b{display:block;font-size:14.5px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ageBox span{display:block;color:var(--muted);font-size:11px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stockSwipeHint{text-align:center;color:var(--muted);font-size:11.5px;font-weight:700;margin-top:2px}
+.stockSwipeHint b{color:var(--sky)}
+.stockRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#1e293bb3;backdrop-filter:blur(12px);border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:13px;padding:10px 11px;margin:7px 0;color:var(--text);min-height:52px}
+.stockRow .sm{flex:1;min-width:0}
+.stockRow .sm b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stockRow .sm span{display:block;color:var(--muted);font-size:11px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stockRow .sv{font-weight:800;font-size:13.5px;white-space:nowrap;text-align:right}
+.stockAvg{margin-top:12px;background:#22c55e1f;border:1px solid #22c55e55;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:var(--slate)}
+.stockAvg b{color:#4ade80}
+.autoOldCard{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin:12px 0 4px;box-shadow:0 10px 28px #00000040}
+.autoOldCard h3{margin:0 0 4px;font-size:14.5px}
+.autoOldCard .muted{font-size:11.5px;line-height:1.5}
+.autoOldRow{display:flex;align-items:center;gap:9px;margin-top:9px}
+.autoOldRow label{flex:1;margin:0;font-size:13px;font-weight:700}
+.autoOldRow input{width:92px;text-align:center;padding:9px 8px}
+.autoOldRow span{color:var(--muted);font-size:12px;font-weight:700;min-width:34px}
+.autoOldNext{margin-top:10px;background:#f59e0b1f;border:1px solid #f59e0b55;border-radius:11px;padding:9px 11px;font-size:12px;line-height:1.5}
+.autoOldNext b{color:#fbbf24}
+@media(max-width:360px){.donut{width:102px;height:102px;flex-basis:102px}.donutIn{width:66px;height:66px}.stockKpiBody{gap:10px}}
 </style></head><body>
 <div class="wrap">
 <header class="topBar"><div class="greet"><b id="greetText">Good morning, Abdul</b><span id="greetDate"></span></div><div class="topBtns"><button class="glassBtn" type="button" aria-label="Harvest Reminder" title="Harvest Reminder" onclick="showPage('harvest')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="harvBadge" id="harvBadge"></span></button><button class="glassBtn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false" title="Settings" onclick="toggleSettings()"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div></header>
 <section class="page on" id="page-home">
  <div class="card splitDash"><div class="splitLeft">
-  <button class="periodBtn" id="periodBtn" type="button" onclick="toggleCurtain()"><span id="periodBtnLabel">This month</span><svg class="icn" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button>
+  <div class="kpiTopRow"><button class="periodBtn" id="periodBtn" type="button" onclick="toggleCurtain()"><span id="periodBtnLabel">This month</span><svg class="icn" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button><button class="stocksBtn" type="button" onclick="showPage('stocks')"><svg class="icn" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>Stocks<svg class="icn" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
   <div class="curtain" id="periodCurtain"><div class="curtainIn" id="periodBar">
   <button type="button" class="opt on" data-p="this">This month<span class="chk">✓</span></button><button type="button" class="opt" data-p="last">Last month<span class="chk"></span></button><button type="button" class="opt" data-p="year">This year<span class="chk"></span></button><button type="button" class="opt" data-p="all">All time<span class="chk"></span></button><button type="button" class="opt" data-p="custom">Custom<span class="chk"></span></button>
   <div class="row" id="customRow" style="display:none;margin:8px 2px 4px"><input type="date" id="customFrom" aria-label="From date"><input type="date" id="customTo" aria-label="To date"></div>
@@ -252,11 +299,24 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 
 <section class="page" id="page-harvest"><div class="harvestHero"><div style="display:flex;justify-content:space-between;align-items:center"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>Harvest Reminder</h2><button class="xBtn" aria-label="Close" onclick="showPage('home')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <p class="muted" style="margin:12px 0">Paricha date vechal next parikkan reminder varum (default 10 days mumb). Reminder app open cheyyumbo Home-il kanikkum — phone notification alla.</p>
-<button class="btn" onclick="openHarvest()">+ Add reminder</button><div id="harvList"></div></section><section class="page" id="page-settings">
+<button class="btn" onclick="openHarvest()">+ Add reminder</button><div id="harvList"></div></section><section class="page" id="page-stocks">
+ <div class="stocksHead"><button class="xBtn" aria-label="Back to Home" onclick="showPage('home')"><svg class="icn" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><h2>Stocks</h2><button class="addStockBtn" type="button" onclick="openStock()">+ Add stock</button></div>
+ <div class="stockPages" id="stockPages" onscroll="stockScroll()"></div>
+ <div class="dots" id="stockDots"></div>
+ <div class="stockSwipeHint" id="stockHint"></div>
+ <div class="autoOldCard"><h3>Auto New → Old</h3><p class="muted">New stock add cheytha date muthal ee days kazhinjal automatic aayi <b>Old</b> aavum. Oro crop-inum separate days set cheyyam. <b>0</b> vechal aa crop auto convert aavilla.</p>
+ <div class="autoOldRow"><label for="autoOldArecanut">Arecanut</label><input id="autoOldArecanut" type="number" inputmode="numeric" min="0" step="1" onchange="setStockAutoDays('arecanut',this.value)"><span>days</span></div>
+ <div class="autoOldRow"><label for="autoOldCoconut">Coconut</label><input id="autoOldCoconut" type="number" inputmode="numeric" min="0" step="1" onchange="setStockAutoDays('coconut',this.value)"><span>days</span></div>
+ <div class="autoOldRow"><label for="autoOldPepper">Pepper</label><input id="autoOldPepper" type="number" inputmode="numeric" min="0" step="1" onchange="setStockAutoDays('pepper',this.value)"><span>days</span></div>
+ <div class="autoOldNext" id="autoOldNext"></div></div>
+ <h3 style="margin:16px 0 4px;font-size:14.5px">Stock list</h3>
+ <div id="stockList"></div>
+</section>
+<section class="page" id="page-settings">
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:9px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:9px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v16 Gold Harvest</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:9px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v18 Stocks Auto Old</p></div>
 </section>
 </div>
 
@@ -288,6 +348,18 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 <label>Notes</label><textarea id="fNotes" rows="2"></textarea>
 <div class="sheetFoot"><button class="btn" onclick="saveEntry()">Save entry</button></div>
 <button class="btn2" id="deleteBtn" style="width:100%;margin-top:9px;color:var(--red);display:none" onclick="deleteEntry()">Delete entry</button>
+</div></div>
+
+<div class="sheetWrap" id="stockWrap"><div class="sheet"><div class="sheetHead"><h2 id="stockTitle">Add stock</h2><button class="xBtn" aria-label="Close" onclick="closeSheet('stockWrap')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<label>Select crop</label><div class="subPills" id="stockCropPills"></div>
+<label>New / Old</label><div class="subPills" id="stockAgePills"></div>
+<div id="stockArecanutFields"><div class="row"><div><label>Number of bags</label><input id="sBags" type="number" inputmode="decimal" placeholder="0" oninput="stockAvgCalc()"></div><div><label>Total kg</label><input id="sKg" type="number" inputmode="decimal" placeholder="0" oninput="stockAvgCalc()"></div></div><div class="stockAvg" id="stockAvg"></div></div>
+<div id="stockCoconutFields" style="display:none"><label>Number of coconuts</label><input id="sCount" type="number" inputmode="decimal" placeholder="0"></div>
+<div id="stockPepperFields" style="display:none"><label>Number of kg</label><input id="sPepperKg" type="number" inputmode="decimal" placeholder="0"></div>
+<label>Date added</label><input id="sAdded" type="date" onchange="stockAutoNote()">
+<div class="stockAvg" id="stockAutoNote" style="margin-top:12px"></div>
+<div class="sheetFoot"><button class="btn" onclick="saveStock()">Save stock</button></div>
+<button class="btn2" id="stockDelete" style="width:100%;margin-top:9px;color:var(--red);display:none" onclick="deleteStock()">Delete stock</button>
 </div></div>
 
 <div class="sheetWrap" id="budgetWrap"><div class="sheet"><div class="sheetHead"><h2 id="budgetSheetTitle">Monthly budget</h2><button class="xBtn" aria-label="Close" onclick="closeSheet('budgetWrap')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -334,10 +406,10 @@ function seedRates(){return {
  coconut:{name:"Coconut",price:5500,unit:"quintal",market:"Neeleswaram, Kasaragod",date:"2026-12-21",source:"Agmarknet via Live Mandi Rates",note:"₹55/kg",history:[{date:"2026-12-21",price:5500,market:"Neeleswaram"}]},
  cocoa:{name:"Cocoa",price:14600,unit:"quintal",market:"Kerala",date:"2026-12-21",source:"Agmarknet (Kerala)",note:"₹146/kg",history:[{date:"2026-12-21",price:14600,market:"Kerala"}]}
 };}
-var DEFAULTS={entries:[],cats:{income:["Arecanut","Pepper","Coconut","Cocoa","Banana","Other"],expense:["Labour","Fertiliser","Pesticide","Irrigation","Transport","Harvesting","Maintenance","Other"]},budgets:{},harvest:[],subcats:[],rates:seedRates(),settings:{accent:"green",pinHash:"",faceIdCred:"",lastBackup:""}};
+var DEFAULTS={entries:[],cats:{income:["Arecanut","Pepper","Coconut","Cocoa","Banana","Other"],expense:["Labour","Fertiliser","Pesticide","Irrigation","Transport","Harvesting","Maintenance","Other"]},budgets:{},harvest:[],stocks:[],subcats:[],rates:seedRates(),settings:{accent:"green",pinHash:"",faceIdCred:"",lastBackup:"",stockAutoOldDays:{arecanut:365,coconut:365,pepper:365}}};
 var state=load();
-function normState(s){s=s||{};s.cats=s.cats&&s.cats.income&&s.cats.expense?s.cats:JSON.parse(JSON.stringify(DEFAULTS.cats));s.budgets=s.budgets||{};s.rates=s.rates||seedRates();var _seed=seedRates();["arecanutNew","arecanutOld","coconut","pepper","cocoa"].forEach(function(k){if(!s.rates[k])s.rates[k]=_seed[k]});if(s.rates.arecanut)delete s.rates.arecanut;s.settings=Object.assign({},DEFAULTS.settings,s.settings||{});s.entries=Array.isArray(s.entries)?s.entries:[];s.harvest=Array.isArray(s.harvest)?s.harvest:[];s.subcats=Array.isArray(s.subcats)?s.subcats:[];return s}
-function hasData(s){return !!(s&&((s.entries&&s.entries.length)||(s.harvest&&s.harvest.length)))}
+function normState(s){s=s||{};s.cats=s.cats&&s.cats.income&&s.cats.expense?s.cats:JSON.parse(JSON.stringify(DEFAULTS.cats));s.budgets=s.budgets||{};s.rates=s.rates||seedRates();var _seed=seedRates();["arecanutNew","arecanutOld","coconut","pepper","cocoa"].forEach(function(k){if(!s.rates[k])s.rates[k]=_seed[k]});if(s.rates.arecanut)delete s.rates.arecanut;s.settings=Object.assign({},DEFAULTS.settings,s.settings||{});s.settings.stockAutoOldDays=Object.assign({},DEFAULTS.settings.stockAutoOldDays,(s.settings&&s.settings.stockAutoOldDays)||{});s.entries=Array.isArray(s.entries)?s.entries:[];s.harvest=Array.isArray(s.harvest)?s.harvest:[];s.stocks=Array.isArray(s.stocks)?s.stocks.filter(function(x){return x&&x.crop}).map(function(x){if(!x.addedAt)x.addedAt=x.updatedAt||todayStr();return x}):[];s.subcats=Array.isArray(s.subcats)?s.subcats:[];return s}
+function hasData(s){return !!(s&&((s.entries&&s.entries.length)||(s.harvest&&s.harvest.length)||(s.stocks&&s.stocks.length)))}
 function load(){var raw=localStorage.getItem(KEY);try{var s=JSON.parse(raw||"null");if(!s)return JSON.parse(JSON.stringify(DEFAULTS));return normState(s);}catch(e){try{if(raw)localStorage.setItem(KEY+".corruptBackup",raw);var g=JSON.parse(localStorage.getItem(KEY+".lastGood")||"null");if(g&&hasData(g))return normState(g);}catch(e2){}return JSON.parse(JSON.stringify(DEFAULTS));}}
 function save(){try{var cur=JSON.parse(localStorage.getItem(KEY)||"null");if(hasData(cur)&&!hasData(state)){console.warn("Empty overwrite blocked");return}}catch(e){}
  try{localStorage.setItem(KEY,JSON.stringify(state));if(hasData(state))localStorage.setItem(KEY+".lastGood",JSON.stringify(state));localStorage.setItem(KEY+".updatedAt",String(Date.now()));}catch(e){toast("Save failed — storage full? Export backup");}
@@ -638,7 +710,7 @@ function exportBackup(){grace();var blob=new Blob([JSON.stringify(state,null,2)]
 function importBackup(inp){grace();var f=inp.files[0];if(!f)return;var rd=new FileReader();
  rd.onload=function(){try{var s=JSON.parse(rd.result);if(!s||!Array.isArray(s.entries))throw 0;
   var inc=s.entries.filter(function(e){return e.type==="income"}).length;
-  var msg="Import backup?\n\nFile-il: "+s.entries.length+" entries ("+inc+" income, "+(s.entries.length-inc)+" expense)"+(Array.isArray(s.harvest)?", "+s.harvest.length+" harvest reminders":"")+"\nIppol app-il: "+state.entries.length+" entries\n\nImport cheythal current data replace aavum. Munne ulla data phone-il backup aayi save cheyyum + file download-um cheyyum.";
+  var msg="Import backup?\n\nFile-il: "+s.entries.length+" entries ("+inc+" income, "+(s.entries.length-inc)+" expense)"+(Array.isArray(s.harvest)?", "+s.harvest.length+" harvest reminders":"")+(Array.isArray(s.stocks)?", "+s.stocks.length+" stocks":"")+"\nIppol app-il: "+state.entries.length+" entries\n\nImport cheythal current data replace aavum. Munne ulla data phone-il backup aayi save cheyyum + file download-um cheyyum.";
   if(!confirm(msg))return;
   try{localStorage.setItem(KEY+".preImportBackup",JSON.stringify(state));
    var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});var a=document.createElement("a");
@@ -825,9 +897,118 @@ function saveHarvest(){var crop=$("hCrop").value.trim(),last=$("hLast").value,cy
 function deleteHarvest(){if(!confirm("Delete this reminder?"))return;state.harvest=state.harvest.filter(function(x){return x.id!==harvEditId});save();closeHarvest();renderHarvest()}
 function pickedToday(id){var h=state.harvest.find(function(x){return x.id===id});if(!h)return;h.lastPicked=todayStr();save();renderHarvest();toast(h.crop+" picked ✓ Next: "+fmtDate((function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})(harvNext(h))))}
 
+
+/* Stocks inventory */
+var STOCK_CROPS={arecanut:{name:"Arecanut",col:"#fbbf24",newCol:"#fbbf24",oldCol:"#a78bfa"},
+ coconut:{name:"Coconut",col:"#4ade80",newCol:"#4ade80",oldCol:"#2dd4bf"},
+ pepper:{name:"Pepper",col:"#f87171",newCol:"#f87171",oldCol:"#fb923c"}};
+var stockPage=0,stockEditId=null,stockCrop="arecanut",stockAge="new",_stockScrollT=null;
+function fmtNum(n){n=+n||0;return n.toLocaleString("en-IN",{maximumFractionDigits:2})}
+function stockAutoDays(crop){var d=state.settings&&state.settings.stockAutoOldDays?parseInt(state.settings.stockAutoOldDays[crop],10):365;return isNaN(d)?365:Math.max(0,d)}
+function addDaysStr(ds,days){var d=new Date(ds+"T00:00:00");if(isNaN(d))return "";d.setDate(d.getDate()+days);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function stockConvertDate(x){if(!x||x.age!=="new")return "";var days=stockAutoDays(x.crop);if(!(days>0))return "";return addDaysStr(x.addedAt||x.updatedAt||todayStr(),days)}
+function stockDaysLeft(x){var cd=stockConvertDate(x);if(!cd)return null;return Math.round((new Date(cd+"T00:00:00")-new Date(todayStr()+"T00:00:00"))/86400000)}
+function applyStockAutoOld(notify){var changed=[];(state.stocks||[]).forEach(function(x){if(x.age!=="new")return;if(!x.addedAt)x.addedAt=x.updatedAt||todayStr();var cd=stockConvertDate(x);if(cd&&todayStr()>=cd){x.age="old";x.convertedAt=cd;x.autoConverted=true;x.updatedAt=todayStr();changed.push(x)}});
+ if(changed.length){save();if(notify)toast(changed.length+" stock auto Old aayi ✓")}return changed.length}
+function setStockAutoDays(crop,val){var d=parseInt(val,10);if(isNaN(d)||d<0)d=0;state.settings=state.settings||{};state.settings.stockAutoOldDays=state.settings.stockAutoOldDays||{};state.settings.stockAutoOldDays[crop]=d;save();var n=applyStockAutoOld(false);renderStocks();toast(STOCK_CROPS[crop].name+" auto Old: "+(d>0?d+" days":"off")+(n?" • "+n+" stock Old aayi":"")+" ✓")}
+function renderStockAutoSettings(){["arecanut","coconut","pepper"].forEach(function(k){var el=$("autoOld"+k.charAt(0).toUpperCase()+k.slice(1));if(el&&document.activeElement!==el)el.value=stockAutoDays(k)});
+ var next=null;(state.stocks||[]).forEach(function(x){var cd=stockConvertDate(x);if(cd&&(!next||cd<next.cd))next={x:x,cd:cd}});
+ var el=$("autoOldNext");if(el)el.innerHTML=next?("Next auto Old: <b>"+esc(STOCK_CROPS[next.x.crop].name)+" New → Old</b> on <b>"+fmtDate(next.cd)+"</b> ("+stockDaysLeft(next.x)+" days left)"):((state.stocks||[]).some(function(x){return x.age==="new"})?"New stock und, pakshe auto convert off aanu (days 0).":"Ippol New stock illa — add cheythal ee days kazhinju automatic Old aavum.")}
+function stockAutoNote(){var el=$("stockAutoNote");if(!el)return;var added=($("sAdded")&&$("sAdded").value)||todayStr();var days=stockAutoDays(stockCrop);
+ if(stockAge!=="new"){el.innerHTML="Old stock — auto convert illa.";return}
+ if(!(days>0)){el.innerHTML="<b>"+esc(STOCK_CROPS[stockCrop].name)+"</b> auto Old off aanu (0 days). Stocks page-il days set cheyyam.";return}
+ el.innerHTML="Added <b>"+fmtDate(added)+"</b> • <b>"+days+" days</b> kazhinju <b>"+fmtDate(addDaysStr(added,days))+"</b> automatic <b>Old</b> aavum."}
+function stockTot(crop,age){var t={bags:0,kg:0,count:0};
+ (state.stocks||[]).forEach(function(x){if(x.crop!==crop)return;if(age&&x.age!==age)return;
+  t.bags+=+x.bags||0;t.kg+=+x.kg||0;t.count+=+x.count||0});return t}
+function stockQty(crop,t){return crop==="coconut"?t.count:t.kg}
+function stockValText(crop,t){if(crop==="arecanut"){var p=[];if(t.bags>0)p.push(fmtNum(t.bags)+" bags");if(t.kg>0)p.push(fmtNum(t.kg)+" kg");return p.join(" • ")||"0"}
+ if(crop==="coconut")return fmtNum(t.count)+" nos";return fmtNum(t.kg)+" kg"}
+function stockAvgText(t){return (t.bags>0&&t.kg>0)?("Avg "+fmtNum(Math.round(t.kg/t.bags*10)/10)+" kg / bag"):""}
+function pieBg(parts){var total=parts.reduce(function(a,p){return a+Math.max(0,p.v)},0);
+ if(!(total>0))return "#ffffff26";var acc=0,segs=[];
+ parts.forEach(function(p){if(!(p.v>0))return;var from=acc/total*360;acc+=p.v;var to=acc/total*360;
+  segs.push(p.col+" "+from.toFixed(1)+"deg "+to.toFixed(1)+"deg")});
+ return "conic-gradient("+segs.join(",")+")"}
+function donutHtml(parts,centre,sub){return '<div class="donut" style="background:'+pieBg(parts)+'"><div class="donutIn"><div><b>'+esc(centre)+'</b><span>'+esc(sub)+'</span></div></div></div>'}
+function ageBoxHtml(crop,age){var c=STOCK_CROPS[crop],t=stockTot(crop,age);
+ var col=age==="new"?c.newCol:c.oldCol;
+ var sub=crop==="arecanut"?(stockAvgText(t)||"Avg kg / bag"):(crop==="coconut"?"Number of coconuts":"Number of kg");
+ return '<div class="ageBox" style="border-left-color:'+col+'"><span class="agePill" style="background:'+col+'">'+(age==="new"?"New":"Old")+'</span><b>'+esc(stockValText(crop,t))+'</b><span>'+esc(sub)+'</span></div>'}
+function renderStocks(){applyStockAutoOld(true);var wrap=$("stockPages");if(!wrap)return;renderStockAutoSettings();
+ var crops=["arecanut","coconut","pepper"];
+ var overallParts=crops.map(function(k){return{v:stockQty(k,stockTot(k)),col:STOCK_CROPS[k].col}});
+ var overall='<div class="stockPage"><div class="stockKpi"><div class="stockKpiHead"><span>KPI • Overall stock</span><span class="pg">1 / 4</span></div>'
+  +'<div class="stockKpiBody">'+donutHtml(overallParts,"Overall","Stock")+'<div class="stockLegend">'
+  +crops.map(function(k){var t=stockTot(k);return '<div class="stockLeg"><i style="background:'+STOCK_CROPS[k].col+'"></i><div><b>'+STOCK_CROPS[k].name+'</b><span>New + Old • '+esc(stockValText(k,t))+'</span></div></div>'}).join("")
+  +'</div></div></div></div>';
+ var pages=crops.map(function(k,i){var c=STOCK_CROPS[k],tn=stockTot(k,"new"),to=stockTot(k,"old"),tt=stockTot(k);
+  return '<div class="stockPage"><div class="stockKpi"><div class="stockKpiHead"><span>KPI • '+c.name+'</span><span class="pg">'+(i+2)+' / 4</span></div>'
+  +'<div class="stockKpiBody">'+donutHtml([{v:stockQty(k,tn),col:c.newCol},{v:stockQty(k,to),col:c.oldCol}],c.name,stockValText(k,tt))
+  +'<div class="stockLegend">'+ageBoxHtml(k,"new")+ageBoxHtml(k,"old")+'</div></div></div></div>'});
+ wrap.innerHTML=overall+pages.join("");
+ if(stockPage>3)stockPage=3;if(stockPage<0)stockPage=0;
+ var pw=wrap.clientWidth?wrap.children[0].getBoundingClientRect().width:0;
+ if(pw)wrap.scrollLeft=stockPage*pw;
+ $("stockDots").innerHTML=[0,1,2,3].map(function(i){return '<i class="'+(i===stockPage?"on":"")+'" onclick="stockGo('+i+')"></i>'}).join("");
+ $("stockHint").innerHTML="‹ <b>Swipe</b> › &nbsp; Overall • Arecanut • Coconut • Pepper";
+ var order={arecanut:0,coconut:1,pepper:2};
+ var list=(state.stocks||[]).slice().sort(function(a,b){return (order[a.crop]-order[b.crop])||((a.age==="new"?0:1)-(b.age==="new"?0:1))||String(b.updatedAt||"").localeCompare(String(a.updatedAt||""))});
+ $("stockList").innerHTML=list.length?list.map(function(x){var c=STOCK_CROPS[x.crop]||STOCK_CROPS.arecanut;
+  var col=x.age==="new"?c.newCol:c.oldCol;var t={bags:+x.bags||0,kg:+x.kg||0,count:+x.count||0};
+  var _cd=stockConvertDate(x);var sub=[stockAvgText(t),x.addedAt?"Added "+fmtDate(x.addedAt):"",x.age==="new"?(_cd?"Auto Old "+fmtDate(_cd)+" ("+stockDaysLeft(x)+"d)":"Auto Old off"):(x.convertedAt?"Old since "+fmtDate(x.convertedAt):"")].filter(Boolean).join(" • ");
+  return '<button type="button" class="stockRow" style="border-left-color:'+col+'" onclick="openStock(\''+x.id+'\')">'+catTile(c.name)
+   +'<span class="sm"><b>'+c.name+' '+(x.age==="new"?"New":"Old")+'</b>'+(sub?'<span>'+esc(sub)+'</span>':"")+'</span>'
+   +'<span class="sv" style="color:'+col+'">'+esc(stockValText(x.crop,t))+'</span></button>'}).join("")
+  :'<p class="muted" style="text-align:center;padding:18px">No stock yet. + Add stock tap cheyyu — Arecanut, Coconut, Pepper.</p>';}
+function stockGo(p){stockPage=Math.max(0,Math.min(3,p));var wrap=$("stockPages");
+ if(wrap&&wrap.children[0])wrap.scrollTo({left:stockPage*(wrap.children[0].getBoundingClientRect().width),behavior:"smooth"});
+ $("stockDots").innerHTML=[0,1,2,3].map(function(i){return '<i class="'+(i===stockPage?"on":"")+'" onclick="stockGo('+i+')"></i>'}).join("")}
+function stockScroll(){clearTimeout(_stockScrollT);_stockScrollT=setTimeout(function(){var wrap=$("stockPages");
+ if(!wrap||!wrap.children[0])return;var pw=wrap.children[0].getBoundingClientRect().width;if(!pw)return;
+ var p=Math.max(0,Math.min(3,Math.round(wrap.scrollLeft/pw)));
+ if(p!==stockPage){stockPage=p;$("stockDots").innerHTML=[0,1,2,3].map(function(i){return '<i class="'+(i===stockPage?"on":"")+'" onclick="stockGo('+i+')"></i>'}).join("")}},120)}
+function renderStockPills(){$("stockCropPills").innerHTML=["arecanut","coconut","pepper"].map(function(k){
+  return '<button type="button" class="subPill'+(k===stockCrop?" on":"")+'" onclick="pickStockCrop(\''+k+'\')">'+STOCK_CROPS[k].name+'</button>'}).join("");
+ $("stockAgePills").innerHTML=["new","old"].map(function(a){
+  return '<button type="button" class="subPill'+(a===stockAge?" on":"")+'" onclick="pickStockAge(\''+a+'\')">'+(a==="new"?"New":"Old")+'</button>'}).join("");
+ $("stockArecanutFields").style.display=stockCrop==="arecanut"?"block":"none";
+ $("stockCoconutFields").style.display=stockCrop==="coconut"?"block":"none";
+ $("stockPepperFields").style.display=stockCrop==="pepper"?"block":"none";
+ stockAvgCalc();stockAutoNote();}
+function pickStockCrop(k){stockCrop=k;renderStockPills()}
+function pickStockAge(a){stockAge=a;renderStockPills()}
+function stockAvgCalc(){var el=$("stockAvg");if(!el)return;var bags=parseFloat($("sBags").value)||0,kg=parseFloat($("sKg").value)||0;
+ if(bags>0&&kg>0)el.innerHTML="Avg <b>"+fmtNum(Math.round(kg/bags*10)/10)+" kg / bag</b> • "+fmtNum(kg)+" ÷ "+fmtNum(bags)+" bags<br><span class=\"muted\">Drying kazhinju kg kuranjal pinne update cheyyam.</span>";
+ else el.innerHTML="Bags + total kg add cheythal <b>avg kg / bag</b> kanikkum. Drying kazhinju kg pinne update cheyyam."}
+function openStock(id){stockEditId=id||null;var x=(state.stocks||[]).find(function(y){return y.id===id});
+ $("stockTitle").textContent=x?"Edit stock":"Add stock";
+ stockCrop=x?x.crop:"arecanut";stockAge=x?x.age:"new";
+ $("sBags").value=x&&x.bags?x.bags:"";$("sKg").value=x&&x.crop==="arecanut"&&x.kg?x.kg:"";
+ $("sCount").value=x&&x.count?x.count:"";$("sPepperKg").value=x&&x.crop==="pepper"&&x.kg?x.kg:"";
+ $("sAdded").value=x?(x.addedAt||x.updatedAt||todayStr()):todayStr();
+ $("stockDelete").style.display=x?"block":"none";
+ renderStockPills();$("stockWrap").classList.add("on")}
+function saveStock(){var bags=parseFloat($("sBags").value)||0,kg=0,count=0;
+ if(stockCrop==="arecanut"){kg=parseFloat($("sKg").value)||0;if(!(bags>0)&&!(kg>0))return toast("Number of bags / total kg add cheyyu");
+  if(bags<0||kg<0)return toast("Negative quantity venda")}
+ else if(stockCrop==="coconut"){count=parseFloat($("sCount").value)||0;if(!(count>0))return toast("Number of coconuts add cheyyu")}
+ else{kg=parseFloat($("sPepperKg").value)||0;if(!(kg>0))return toast("Number of kg add cheyyu")}
+ state.stocks=state.stocks||[];
+ var added=($("sAdded")&&$("sAdded").value)||todayStr();
+ var rec={crop:stockCrop,age:stockAge,bags:stockCrop==="arecanut"?bags:0,kg:stockCrop==="coconut"?0:kg,count:count,addedAt:added,updatedAt:todayStr()};
+ if(stockEditId){var x=state.stocks.find(function(y){return y.id===stockEditId});if(x){var wasAge=x.age;Object.assign(x,rec);
+   if(stockAge==="new"){delete x.convertedAt;delete x.autoConverted}
+   else if(wasAge==="new"){x.convertedAt=todayStr();x.autoConverted=false}}}
+ else{rec.id="s"+Date.now();state.stocks.push(rec)}
+ save();var _conv=applyStockAutoOld(false);closeSheet("stockWrap");renderStocks();toast(_conv?"Stock saved — period kazhinju, auto Old aayi ✓":"Stock saved ✓")}
+function deleteStock(){var i=(state.stocks||[]).findIndex(function(y){return y.id===stockEditId});if(i<0)return;
+ var gone=state.stocks[i];state.stocks.splice(i,1);save();closeSheet("stockWrap");renderStocks();
+ toast("Stock deleted",function(){state.stocks.splice(Math.min(i,state.stocks.length),0,gone);save();renderStocks();toast("Stock restored ✓")})}
+
 function setGreeting(){var n=new Date(),h=n.getHours();var g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";var gt=$("greetText");if(gt)gt.textContent=g+", Abdul";var gd=$("greetDate");if(gd)gd.textContent=n.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}
 setGreeting();
-var _render=render;render=function(){_render();renderHarvest()};renderHarvest();
+var _render=render;render=function(){_render();renderHarvest();renderStocks()};renderHarvest();renderStocks();
 document.querySelectorAll(".sheetWrap").forEach(function(w){w.addEventListener("click",function(e){if(e.target===w)w.classList.remove("on")})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.querySelectorAll(".sheetWrap.on").forEach(function(w){w.classList.remove("on")});closePop();toggleCurtain(false);closeEntryRows()}});
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
