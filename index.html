@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Abdul Latheef Farm</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:23 ALIGNMENT AUDIT -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Latheef Farm"><meta name="theme-color" content="#0f172a"><!-- APP_VERSION:24 GLASS CAPSULE -->
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer>
@@ -16,10 +16,13 @@ body{background:linear-gradient(180deg,#0f172a59,#0f172aa6),url(farm-mist.jpg) c
 button{font-family:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sky);outline-offset:1px}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px}
 svg.icn{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
-.topBar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 0 4px}
-.greet{min-width:0;text-shadow:0 1px 10px #0f172ad9}
-.greet b{display:block;font-size:19px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.greet span{display:block;color:#c8d8ea;font-size:12.5px;margin-top:2px}
+.topBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 0 4px}
+.greet{display:flex;align-items:center;gap:10px;flex:1;min-width:0;max-width:292px;min-height:56px;padding:8px 16px 8px 10px;border-radius:999px;border:1px solid #ffffff4d;background:linear-gradient(135deg,#ffffff26,#0f172a33);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 1px 0 #ffffff45,0 8px 24px #0000002e;text-shadow:0 1px 8px #0f172acc}
+.greetIcon{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:#fbbf2429;border:1px solid #fbbf2466;color:var(--gold)}
+.greetIcon svg{width:22px;height:22px}
+.greetTxt{min-width:0}
+.greet b{display:block;font-size:clamp(14px,4.2vw,16.5px);font-weight:800;letter-spacing:.2px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.greetTxt span{display:block;color:#d7e5f2;font-size:clamp(11px,3.2vw,12.5px);margin-top:1px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topBtns{display:flex;gap:8px;flex:0 0 auto}
 .glassBtn{position:relative;width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid #ffffff59;background:#0f172a73;color:#fff;display:grid;place-items:center;backdrop-filter:blur(10px)}
 .glassBtn.on{background:var(--accent)}
@@ -266,7 +269,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
 @media(max-width:360px){.donut{width:102px;height:102px;flex-basis:102px}.donutIn{width:66px;height:66px}.stockKpiBody{gap:10px}}
 </style></head><body>
 <div class="wrap">
-<header class="topBar"><div class="greet"><b id="greetText">Good morning, Abdul</b><span id="greetDate"></span></div><div class="topBtns"><button class="glassBtn" type="button" aria-label="Harvest Reminder" title="Harvest Reminder" onclick="showPage('harvest')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="harvBadge" id="harvBadge"></span></button><button class="glassBtn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false" title="Settings" onclick="toggleSettings()"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div></header>
+<header class="topBar"><div class="greet"><span class="greetIcon"><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg></span><div class="greetTxt"><b id="greetText">Good morning,</b><span id="greetDate">Abdul</span></div></div><div class="topBtns"><button class="glassBtn" type="button" aria-label="Harvest Reminder" title="Harvest Reminder" onclick="showPage('harvest')"><svg class="icn" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="harvBadge" id="harvBadge"></span></button><button class="glassBtn" id="settingsBtn" type="button" aria-label="Settings" aria-pressed="false" title="Settings" onclick="toggleSettings()"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button></div></header>
 <section class="page on" id="page-home">
  <div class="card splitDash"><div class="splitLeft">
   <div class="kpiTopRow"><button class="periodBtn" id="periodBtn" type="button" onclick="toggleCurtain()"><span id="periodBtnLabel">This month</span><svg class="icn" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button><button class="stocksBtn" type="button" onclick="showPage('stocks')"><svg class="icn" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>Stocks<svg class="icn" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
@@ -317,7 +320,7 @@ body:not(.dashEdit) .dashSec.secHidden{display:none}
  <div class="settingsHead"><button class="btn2 backBtn" type="button" onclick="closeSettings()">← Back</button><h2>Settings</h2></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>PIN &amp; Face ID</h2><p class="muted" id="pinStatus"></p><div class="row"><button class="btn2" onclick="setPinFlow()">Set / change PIN</button><button class="btn2" onclick="removePin()">Remove PIN</button></div><button class="btn2" style="width:100%;margin-top:10px" id="faceBtn" onclick="toggleFace()">Enable Face ID</button></div>
  <div class="card"><h2><svg class="icn" viewBox="0 0 24 24"><path d="M7 18.5h10a4.5 4.5 0 0 0 .8-8.9A6 6 0 0 0 6.2 11 4 4 0 0 0 7 18.5z"/></svg>Google Drive sync</h2><p class="muted">Private file in your own Google Drive. Same Gmail on any mobile brings your farm ledger.</p><div class="row"><button class="btn" id="driveConnectBtn" onclick="driveConnect()">Connect Google Drive</button><button class="btn2" onclick="driveSyncNow()">Sync now</button></div><button class="btn2" style="width:100%;margin-top:10px" onclick="driveDisconnect()">Disconnect</button><p class="muted" id="driveStatus">Not connected yet.</p></div>
- <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:10px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v23 Alignment Audit</p></div>
+ <div class="card"><h2>Backup & report</h2><button class="btn" onclick="openReport()"><svg class="icn" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View report</button><div class="row" style="margin-top:10px"><button class="btn2" onclick="exportBackup()">Export backup</button><label class="btn2" style="text-align:center;margin:0;color:var(--text)">Import backup<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label></div><p class="muted">Data saved on this device + Drive when connected. Export weekly as second copy. <span id="lastBackup"></span> • Farm v24 Glass Capsule</p></div>
 </section>
 </div>
 
@@ -1019,7 +1022,7 @@ function deleteStock(){var i=(state.stocks||[]).findIndex(function(y){return y.i
  var gone=state.stocks[i];state.stocks.splice(i,1);save();closeSheet("stockWrap");renderStocks();
  toast("Stock deleted",function(){state.stocks.splice(Math.min(i,state.stocks.length),0,gone);save();renderStocks();toast("Stock restored ✓")})}
 
-function setGreeting(){var n=new Date(),h=n.getHours();var g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";var gt=$("greetText");if(gt)gt.textContent=g+", Abdul";var gd=$("greetDate");if(gd)gd.textContent=n.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}
+function setGreeting(){var n=new Date(),h=n.getHours();var g=h<12?"Good morning":h<17?"Good afternoon":"Good evening";var gt=$("greetText");if(gt)gt.textContent=g+",";var gd=$("greetDate");if(gd)gd.textContent="Abdul \u2022 "+n.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}
 setGreeting();
 var _render=render;render=function(){_render();renderHarvest();renderStocks()};renderHarvest();renderStocks();
 document.querySelectorAll(".sheetWrap").forEach(function(w){w.addEventListener("click",function(e){if(e.target===w)w.classList.remove("on")})});
