@@ -1,6 +1,6 @@
-/* Abdul Latheef Farm — cache-first app shell (farm-v24).
+/* Abdul Latheef Farm — cache-first app shell (farm-v25).
    Only farm folder files cached. rates.json always network. */
-var CACHE = "farm-v24";
+var CACHE = "farm-v25";
 var CORE = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
   "./apple-touch-icon.png", "./farm-logo.jpg", "./farm-mist.jpg"];
